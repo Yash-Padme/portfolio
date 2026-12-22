@@ -468,9 +468,9 @@
                 <!-- Filter controls (every tab maps to real cards—no empty tabs) -->
                 <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
                     <button type="button" class="filter-btn is-active" data-filter="all" role="tab"
-                        aria-selected="true">All <span class="count">7</span></button>
+                        aria-selected="true">All <span class="count">8</span></button>
                     <button type="button" class="filter-btn" data-filter="sde" role="tab"
-                        aria-selected="false">Full-Stack / SDE <span class="count">3</span></button>
+                        aria-selected="false">Full-Stack / SDE <span class="count">4</span></button>
                     <button type="button" class="filter-btn" data-filter="analytics" role="tab"
                         aria-selected="false">Analytics &amp; ML <span class="count">3</span></button>
                     <button type="button" class="filter-btn" data-filter="casestudy" role="tab"
@@ -478,7 +478,47 @@
                 </div>
 
                 <div class="projects-grid" id="projects-grid">
-                    <!-- 1. Medi Meet (SDE Featured) -->
+                    <!-- 1. QuerySense — AI SQL Analyst (Flagship SDE + Analytics) -->
+                    <article class="project-card card reveal" data-category="sde" data-project-id="querysense">
+                        <div class="project-media sql-cover">
+                            <div class="sql-mockup" aria-hidden="true">
+                                <div class="sql-bar">
+                                    <span></span><span></span><span></span>
+                                    <small>querysense.sql</small>
+                                </div>
+                                <div class="sql-lines">
+                                    <span class="sql-prompt">&gt; Top 5 products by revenue?</span>
+                                    <span class="sql-code"><b>SELECT</b> p.name, <b>SUM</b>(oi.total)</span>
+                                    <span class="sql-code"><b>FROM</b> orders o <b>JOIN</b> products p</span>
+                                    <span class="sql-code"><b>EXPLAIN</b> &rarr; USING INDEX idx_prod</span>
+                                </div>
+                            </div>
+                            <span class="media-badge">Featured &middot; SDE + AI</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-kicker">Full-Stack AI &middot; Data Systems</span>
+                            <h3>QuerySense — AI SQL Analyst</h3>
+                            <p>Natural-language SQL analytics platform powered by a LangChain ReAct agent (Llama 3.3
+                                70B), automated EXPLAIN QUERY PLAN optimizer, React Flow ER diagrams, and Clerk auth.</p>
+                            <ul class="tag-list">
+                                <li>Next.js 14</li>
+                                <li>FastAPI</li>
+                                <li>LangChain</li>
+                                <li>Docker</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link details-trigger" data-project-id="querysense">
+                                    Details <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://query-sense-ai-sql-analyst.vercel.app" target="_blank"
+                                    rel="noopener noreferrer" class="btn-link">Live Demo</a>
+                                <a href="https://github.com/Yash-Padme/QuerySense-AI-SQL-Analyst" target="_blank"
+                                    rel="noopener noreferrer" class="btn-link muted">Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. Medi Meet (SDE Featured) -->
                     <article class="project-card card reveal" data-category="sde" data-project-id="medimeet">
                         <div class="project-media">
                             <img src="images/medimeet.png" alt="Medi Meet telemedicine platform preview" loading="lazy">

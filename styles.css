@@ -1256,6 +1256,69 @@ ul {
   padding: 20px;
 }
 
+/* Custom mini SQL terminal cover for QuerySense */
+.sql-cover {
+  background: linear-gradient(140deg, var(--bg-solid) 15%, color-mix(in srgb, var(--accent) 22%, var(--bg-solid)) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 18px 16px;
+}
+
+.sql-mockup {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 88%, #000 12%);
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  margin-top: 14px;
+}
+
+.sql-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-solid) 75%, transparent);
+}
+
+.sql-bar span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.sql-bar small {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.sql-lines {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.sql-prompt {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sql-code b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .editorial-art {
   text-align: center;
   display: flex;

@@ -17,6 +17,46 @@
 
   // Detailed case-study content shown inside the <dialog> modal
   const PROJECT_DETAILS = {
+    querysense: {
+      category: "Full-Stack AI · Data Systems",
+      title: "QuerySense — AI SQL Analyst",
+      image: "",
+      cover: false,
+      problem:
+        "Non-technical teams struggle to translate business questions into safe, optimized SQL, while naive LLM-to-SQL wrappers lack schema visibility, query plan feedback, and read-only guardrails.",
+      approach:
+        "Architected a decoupled full-stack platform with a Next.js 14 (TypeScript) frontend and FastAPI backend. The intelligence layer runs a LangChain ReAct agent backed by Groq’s Llama 3.3 70B model, orchestrating SQL introspection, EXPLAIN QUERY PLAN optimization, and JSON chart-spec generation tools.",
+      highlights: [
+        "Interactive visual ER diagram built with @xyflow/react (React Flow) showing PK/FK links and column types.",
+        "Read-only safety guardrails: prompt enforcement, regex validation blocking DDL/DML, and max_iterations=10 loop caps.",
+        "Dual-layer memory with per-user SQLite chat history and Clerk authentication (OAuth & magic links).",
+        "Rich Markdown/table responses with SQL copy actions, Docker Compose setup, and GitHub Actions CI/CD.",
+      ],
+      tech: [
+        "Next.js 14",
+        "TypeScript",
+        "FastAPI",
+        "Python",
+        "LangChain",
+        "Llama 3.3 70B",
+        "React Flow",
+        "Clerk",
+        "SQLite",
+        "Docker",
+        "GitHub Actions",
+      ],
+      links: [
+        {
+          label: "Live Demo",
+          url: "https://query-sense-ai-sql-analyst.vercel.app",
+          primary: true,
+        },
+        {
+          label: "Source Code",
+          url: "https://github.com/Yash-Padme/QuerySense-AI-SQL-Analyst",
+        },
+      ],
+    },
     medimeet: {
       category: "Full-Stack / SDE",
       title: "Medi Meet — Telemedicine Platform",
