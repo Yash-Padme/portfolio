@@ -1,1224 +1,1124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="cyan">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YASH PADME</title>
+    <title>Yash Padme | Software Engineer &amp; Analytics · ABV-IIITM Gwalior</title>
+    <meta name="description"
+        content="Portfolio of Yash Padme — Final-year Integrated B.Tech (IT) + MBA student at ABV-IIITM Gwalior (Apr 2027). Building full-stack software systems, data pipelines, and product analytics solutions.">
+    <meta name="theme-color" content="#0b1018">
+
+    <!-- Open Graph metadata for clean link previews on LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Yash Padme — Software Engineer &amp; Analytics">
+    <meta property="og:description"
+        content="Integrated B.Tech (IT) + MBA at ABV-IIITM Gwalior (Class of 2027). Full-stack engineering, BigQuery/dbt data pipelines, and business analytics.">
+    <meta property="og:url" content="https://yash-padme.github.io/Portfolio/">
+    <meta property="og:image" content="https://yash-padme.github.io/Portfolio/images/yash.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Simple inline SVG favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1018'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee'%3EYP%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts: clean modern pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Apply saved theme before paint to prevent flicker -->
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem("yp-theme");
+                if (saved) document.documentElement.setAttribute("data-theme", saved);
+                const motion = localStorage.getItem("yp-motion");
+                if (motion === "off") document.documentElement.setAttribute("data-motion", "off");
+            } catch (e) {
+                /* ignore storage errors in private mode */
+            }
+        })();
+    </script>
 </head>
 
 <body>
-    <header>
-        <div class="container">
-            <nav>
-                <h1 class="logo">Yash's Portfolio</h1>
-                <button class="menu-toggle" aria-label="Open menu" aria-controls="primary-navigation"
-                    aria-expanded="false">
+    <!-- Subtle interactive motion background canvas (re-colors with active theme) -->
+    <canvas id="motion-bg" aria-hidden="true"></canvas>
+
+    <!-- Ambient gradient blobs that drift softly behind content -->
+    <div class="ambient-layer" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Skip link for keyboard navigation -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="site-header" id="site-header">
+        <div class="container nav-wrap">
+            <a href="#home" class="brand" aria-label="Yash Padme Home">
+                <span class="brand-mark">YP</span>
+                <span class="brand-name">Yash Padme</span>
+            </a>
+
+            <nav class="nav-menu" id="primary-nav" aria-label="Primary navigation">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Multi-color theme switcher -->
+                <div class="theme-switcher">
+                    <button type="button" class="icon-btn theme-btn" id="theme-toggle"
+                        aria-label="Choose color theme" aria-expanded="false" aria-controls="theme-popover"
+                        title="Change theme">
+                        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                        <span class="theme-btn-dot" aria-hidden="true"></span>
+                    </button>
+
+                    <div class="theme-popover" id="theme-popover" role="dialog" aria-label="Theme and motion settings"
+                        hidden>
+                        <p class="popover-label">Color Theme</p>
+                        <div class="theme-grid">
+                            <button type="button" class="theme-option" data-theme-choice="cyan" aria-pressed="false">
+                                <span class="swatch" style="--sw: #22d3ee; --sw-bg: #0b1018;"></span>
+                                <span>Ocean Cyan</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme-choice="indigo" aria-pressed="false">
+                                <span class="swatch" style="--sw: #818cf8; --sw-bg: #0d0f1d;"></span>
+                                <span>Indigo Pulse</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme-choice="emerald" aria-pressed="false">
+                                <span class="swatch" style="--sw: #34d399; --sw-bg: #091310;"></span>
+                                <span>Emerald</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme-choice="amber" aria-pressed="false">
+                                <span class="swatch" style="--sw: #fbbf24; --sw-bg: #14100b;"></span>
+                                <span>Amber Dusk</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme-choice="rose" aria-pressed="false">
+                                <span class="swatch" style="--sw: #f472b6; --sw-bg: #150c12;"></span>
+                                <span>Rose Quartz</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="false">
+                                <span class="swatch" style="--sw: #0284c7; --sw-bg: #f8fafc;"></span>
+                                <span>Paper Light</span>
+                            </button>
+                        </div>
+
+                        <div class="popover-divider"></div>
+                        <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="true">
+                            <span><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Motion Background</span>
+                            <span class="toggle-pill" aria-hidden="true"><span class="toggle-knob"></span></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile hamburger -->
+                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="primary-nav">
                     <span class="bar"></span>
                     <span class="bar"></span>
                     <span class="bar"></span>
                 </button>
-                <ul class="nav-links" id="primary-navigation">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experiences</a></li>
-                    <li><a href="#achievements">Achievements</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#certificates">Certificates</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
+            </div>
         </div>
     </header>
 
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Hello! I’m <span class="highlight">Yash Padme</span></h1>
-                    <h2>Software Engineer & <span id="typed-text"></span><span class="cursor">|</span></h2>
-                    <p>Bridging Code and Analytics to Build Data-Driven Systems.</p>
-                    <div class="social-links">
-                        <a href="https://github.com/Yash-Padme" target="_blank" aria-label="GitHub"><i
-                                class="fab fa-github"></i></a>
+    <main id="main-content">
+        <!-- ================= HERO ================= -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy reveal">
+                    <div class="status-pill">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Open to 2027 Full-Time SDE &amp; Analytics Roles</span>
+                    </div>
 
-                        <a href="https://codolio.com/profile/yashpadme" target="_blank" aria-label="Codolio Profile">
-                            <i class="fa-solid fa-chart-line"></i>
+                    <p class="hero-degree">
+                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                        Integrated B.Tech (IT) + MBA &middot; ABV-IIITM Gwalior &middot; Apr 2027
+                    </p>
+
+                    <h1 class="hero-title">
+                        Hi, I’m <span class="accent-gradient">Yash Padme</span>.
+                    </h1>
+
+                    <p class="hero-role">
+                        <span id="typed-role">Software Development Engineer</span><span class="caret"
+                            aria-hidden="true"></span>
+                    </p>
+
+                    <p class="hero-summary">
+                        Final-year engineer building reliable <strong>full-stack applications</strong> and
+                        <strong>scalable data systems</strong>—combining clean software engineering with practical
+                        analytics and MBA business thinking.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fa-solid fa-code" aria-hidden="true"></i>
+                            <span>View Projects</span>
                         </a>
-
-                        <a href="https://leetcode.com/u/yash_padme/" target="_blank" aria-label="Email via Gmail"><i
-                                class="fa-solid fa-code"></i></a>
-                        <a href="https://linkedin.com/in/yashpadme" target="_blank" aria-label="LinkedIn"><i
-                                class="fab fa-linkedin"></i></a>
-                        <!-- <a href="https://www.youtube.com/@AnmolPy" target="_blank" aria-label="YouTube"><i
-                                class="fab fa-youtube"></i></a> -->
-                        <a href="https://www.instagram.com/yash_padme11?igsh=MTFnbndyaWR4dWwzMw==" target="_blank"
-                            aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <!-- <a href="https://www.facebook.com/share/1B37YivzS3/" target="_blank" aria-label="Facebook"><i
-                                class="fab fa-facebook"></i></a> -->
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=inquiry.yashpadme13@gmail.com"
-                            target="_blank" aria-label="Email via Gmail"><i class="fa-solid fa-envelope"></i></a>
-                    </div>
-
-                    <!-- <div class="hero-buttons">
-                        <a href="images/Portfolio.pdf" target="_blank" class="btn btn-resume">
-                            <i class="fas fa-eye"></i>
-                            <div class="btn-text">
-                                <span>VIEW</span>
-                                <span>RESUME</span>
-                            </div>
+                        <a href="images/Portfolio.pdf" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-secondary">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            <span>View Resume</span>
                         </a>
-
-
-                        <a href="images/Portfolio.pdf" download class="btn btn-resume">
-                            <i class="fas fa-download"></i>
-                            <div class="btn-text">
-                                <span>DOWNLOAD</span>
-                                <span>RESUME</span>
-                            </div>
-                        </a>
-                    </div> -->
-                    <div class="hero-buttons">
-                        <a href="https://drive.google.com/drive/folders/11ypZj1GVU-HZhk85oHlyUOgH8fquX6Q4?usp=sharing"
-                            target="_blank" class="btn btn-resume">
-                            <i class="fas fa-eye"></i>
-                            <div class="btn-text">
-                                <span>VIEW</span>
-                                <span>RESUME</span>
-                            </div>
-                        </a>
-
-                        <a href="#contact" class="btn btn-resume">
-                            <i class="fas fa-download"></i>
-                            <div class="btn-text">
-                                <span>DOWNLOAD</span>
-                                <span>RESUME</span>
-                            </div>
-                        </a>
-                    </div>
-
-
-                </div>
-                <div class="profile-image">
-                    <img src="images/yash.jpg" alt="Your Profile Picture">
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- about me -->
-
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <div class="about-narrative-frame">
-                        <p class="lead-text">
-                            I’m a software engineer who cares as much about why we build something as how we build it.
-                        </p>
-
-                        <p>
-                            I started out building small tools to solve my own problems, and that habit stuck: I begin
-                            with the problem, not the tech stack. Before writing code, I like to understand who it’s
-                            for, what success looks like, and what’s the simplest thing that could work. That mindset
-                            has helped me solve real-world problems and ship features people actually use, not just
-                            features that look good in a demo.
-                        </p>
-
-                        <p>
-                            On the engineering side, I work primarily with React, Node.js, Python, and PostgreSQL, and I
-                            care about clean, maintainable code, thoughtful system design, and shipping iteratively. I’m
-                            comfortable working across the stack, but what I enjoy most is the space where engineering
-                            meets product: shaping requirements, challenging assumptions, and making trade-offs that
-                            balance user value, technical quality, and time.
-                        </p>
-
-                        <p>
-                            Right now, I’m looking for my first job oppertunity as software engineer with a interest in
-                            analytics, and want to work on user-facing products with a small, high-ownership team.
-                        </p>
-
-                        <p class="personal-note">
-                            <i class="fas fa-plane-departure"></i> Outside of work, you’ll find me traveling somewhere
-                            new and hunting down the best local food wherever I land.
-                        </p>
-                    </div>
-
-                    <!-- Your existing <div class="skills"> and Codolio card go here -->
-                </div>
-
-
-                <h2 class="section-title">Technical Skills </h2>
-
-                <div class="skills">
-                    <!-- Programming & Query Languages -->
-                    <div class="skill-card bg-cover" style="--card-bg: url('images/r1.png');">
-                        <div class="skill-info">
-                            <h3><i class="fas fa-code"></i> Programming & Query</h3>
-                            <div class="skill-tech">
-                                <span>Python</span>
-                                <span>C++</span>
-                                <span>SQL</span>
-                                <span>HTML</span>
-                                <span>JavaScript</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Web Technologies -->
-                    <div class="skill-card bg-cover" style="--card-bg: url('images/b1.png');">
-                        <div class="skill-info">
-                            <h3><i class="fas fa-laptop-code"></i> Full-Stack Web</h3>
-                            <div class="skill-tech">
-                                <span>React.js</span>
-                                <span>Next.js</span>
-                                <span>Node.js</span>
-                                <span>Express.js</span>
-                                <span>Tailwind CSS</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Machine Learning & Data Science -->
-                    <div class="skill-card bg-cover" style="--card-bg: url('images/g1.png');">
-                        <div class="skill-info">
-                            <h3><i class="fas fa-brain"></i> ML & Data Science</h3>
-                            <div class="skill-tech">
-                                <span>Pandas</span>
-                                <span>NumPy</span>
-                                <span>Scikit-learn</span>
-                                <span>Seaborn</span>
-                                <span>TensorFlow</span>
-                                <span>PyTorch</span>
-                                <span>Statistics</span>
-                                <span>Regression</span>
-                                <span>Forecasting</span>
-                                <span>A/B Testing</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Databases & Backend -->
-                    <div class="skill-card bg-cover" style="--card-bg: url('images/y1.png');">
-                        <div class="skill-info">
-                            <h3><i class="fas fa-database"></i> Databases & ORM</h3>
-                            <div class="skill-tech">
-                                <span>MySQL</span>
-                                <span>PostgreSQL</span>
-                                <span>MongoDB</span>
-                                <span>NeonDB</span>
-                                <span>Prisma</span>
-                                <span>ORM</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Cloud, Platforms & Concepts -->
-                    <div class="skill-card bg-cover" style="--card-bg: url('images/r1.png');">
-                        <div class="skill-info">
-                            <h3><i class="fas fa-cloud"></i> Cloud & Platforms</h3>
-                            <div class="skill-tech">
-                                <span>AWS (EC2, S3)</span>
-                                <span>Google Cloud Platform</span>
-                                <span>Docker</span>
-                                <span>Git</span>
-                                <span>ETL</span>
-                                <span>Data Warehousing</span>
-                                <span>Feature Engineering</span>
-                                <span>Agile</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- APIs, Auth & Ecosystem -->
-                    <div class="skill-card bg-cover" style="--card-bg: url('images/b1.png');">
-                        <div class="skill-info">
-                            <h3><i class="fas fa-network-wired"></i> APIs & Auth</h3>
-                            <div class="skill-tech">
-                                <span>REST APIs</span>
-                                <span>Plaid</span>
-                                <span>Stripe</span>
-                                <span>Clerk OAuth</span>
-                                <span>JWT</span>
-                                <span>Postman</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-
-
-    <!-- Experience -->
-
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-
-            <div class="experience-timeline">
-
-                <!-- Demo -->
-                <!-- EXP 1 -->
-
-                <div class="experience-card">
-                    <div class="experience-header active">
-                        <h3>Software Engineer Intern - Data Systems</h3>
-                        <span class="company">Prashant Kumar LTD (Remote)</span>
-                        <span class="duration">Apr 2026 – Jul 2026</span>
-                    </div>
-                    <ul class="experience-details" style="max-height: 500px; opacity: 1; margin-top: 15px;">
-                        <li>Built an automated <strong>ELT pipeline</strong> to migrate manual spreadsheet data into
-                            <strong>Google BigQuery</strong>, automating data ingestion and transformation
-                            workflows.
-                        </li>
-
-                        <li>Developed and maintained <strong>dbt data models</strong> with a <strong>Semantic
-                                Layer</strong>
-                            to standardize business metrics and ensure consistent analytics across reporting
-                            workflows.</li>
-
-                        <li>Implemented <strong>SCD Type 2</strong> and <strong>MD5 hashing</strong> for
-                            privacy-aware customer
-                            data management and accurate historical change tracking.</li>
-
-                        <li>Built an <strong>RFM customer segmentation model</strong> using <strong>Python and
-                                K-Means clustering</strong>
-                            to identify customer segments and enable targeted marketing campaigns.</li>
-
-                        <li>Automated deployment and testing through <strong>GitHub Actions CI/CD</strong> and
-                            developed a
-                            <strong>daily-refreshing marketing executive dashboard</strong> to support data-driven
-                            decisions.
-                        </li>
-                    </ul>
-                </div>
-
-
-                <!-- EXP 2 -->
-
-
-                <div class="experience-card">
-                    <div class="experience-header active">
-                        <h3>Product Analytics Intern</h3>
-                        <span class="company">Eéna Private Limited (Hybrid - Gwalior)</span>
-                        <span class="duration">Sep 2025 – Feb 2026</span>
-                    </div>
-
-                    <ul class="experience-details" style="max-height: 500px; opacity: 1; margin-top: 15px;">
-                        <li><strong>Engineered Real-Time Analytics Pipelines:</strong> Built and maintained robust data
-                            pipelines utilizing <strong>SQL</strong>, <strong>BigQuery</strong>, <strong>dbt</strong>,
-                            and <strong>GitHub Actions</strong> to power a near real-time customer-facing dashboard,
-                            processing and transforming over 50,000 shopper event records.</li>
-
-                        <li><strong>Optimized Data Models for Scale:</strong> Designed backend query structures to
-                            aggregate thousands of complex event streams—including Widget Impressions, Qualified Views,
-                            CTA Clicks, and CTR—by device, country, and time without latency.</li>
-
-                        <li><strong>Accelerated User Activation:</strong> Identified a major friction point in the user
-                            journey and proposed the implementation of a "Templates" feature, significantly reducing
-                            "Time-to-First-Widget" and allowing D2C brands to launch shoppable videos instantly.</li>
-
-                        <li><strong>Conducted Feature Adoption Analysis:</strong> Utilized <strong>Python</strong> and
-                            <strong>Pandas</strong> for exploratory data analysis (EDA) to track the adoption of the
-                            Video SEO suite, measuring the utilization of AI-generated descriptions and evaluating
-                            drop-off rates in the Google Search Console sitemap flow.
-                        </li>
-
-                        <li><strong>Validated Product Performance:</strong> Evaluated the implementation of an
-                            asynchronous, one-line widget embed code, verifying that it guaranteed zero negative impact
-                            on host website load speeds to protect core page speed and e-commerce conversion rates.</li>
-
-                        <li><strong>Attributed Business Value:</strong> Correlated behind-the-scenes features, such as
-                            Schema markup injection, with downstream organic widget performance to successfully prove
-                            the ROI of shoppable videos to over 30 onboarded D2C brands.</li>
-                    </ul>
-                </div>
-
-                <!-- EXP 3 -->
-
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <h3>Freelance Web Developer</h3>
-                        <span class="company">Ayushi's Cake (Remote) | Local Startup</span>
-                        <span class="duration">May 2025</span>
-                    </div>
-                    <ul class="experience-details">
-                        <li>Designed and developed a responsive cake-ordering platform to establish a digital presence
-                            and boost customer engagement for a local bakery business.</li>
-                        <li>Built interactive UI components using <strong>HTML, CSS, and JavaScript</strong> to showcase
-                            product catalogs and create a seamless user experience.</li>
-                        <li>Ensured cross-browser compatibility and mobile responsiveness, allowing customers to easily
-                            browse and order from any device.</li>
-                    </ul>
-                </div>
-
-                <!-- EXP 4 -->
-
-
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <h3>Open Source Contributor</h3>
-                        <span class="company">GirlScript Summer of Code (Remote)</span>
-                        <span class="duration">May 2024 – Aug 2024</span>
-                    </div>
-                    <ul class="experience-details">
-                        <li>Actively contributed to multiple open-source repositories by identifying and resolving
-                            software bugs to improve overall application stability.</li>
-                        <li>Authored and refined project documentation to enhance repository maintainability and assist
-                            in the onboarding of new open-source contributors.</li>
-                        <li>Collaborated with project maintainers and fellow developers utilizing standard <strong>Git
-                                and GitHub workflows</strong>, including issue tracking, code reviews, and pull
-                            requests.</li>
-                    </ul>
-                </div>
-
-                <!-- EXP 5 -->
-
-
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <h3>Technical Team Member</h3>
-                        <span class="company">Uthaan Club – ABV-IIITM Gwalior</span>
-                        <span class="duration">2024</span>
-                    </div>
-                    <ul class="experience-details">
-                        <li>Managed and maintained automation tools and event management platforms.</li>
-                        <li>Optimized internal workflows, achieving a <strong>30% improvement in operational
-                                efficiency</strong>.</li>
-                        <li>Collaborated with cross-functional teams to support technical and data-driven initiatives.
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- EXP 6 -->
-
-
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <h3>Team Lead – Case Study Competition</h3>
-                        <span class="company">Annual Technical Fest - Infotsav 2024</span>
-                        <span class="duration">2024</span>
-                    </div>
-                    <ul class="experience-details">
-                        <li>Led a team of 6 members to plan and execute a large-scale case study competition.</li>
-                        <li>Handled event logistics, registrations, and coordination for <strong>500+
-                                participants</strong>.</li>
-                        <li>Ensured smooth execution through structured planning and team collaboration.</li>
-                    </ul>
-                </div>
-
-
-
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- achievements -->
-
-    <section id="achievements" class="achievements">
-        <div class="container">
-            <h2 class="section-title">Achievements</h2>
-            <div class="achievements-grid">
-
-
-                <!-- <div class="achievement-card bg-cover" style="--card-bg: url('images/devopslogo.png');"
-                    onclick="window.open('images/DevopsAI.jpg', '_blank')">
-                    <div class="achievement-overlay">
-                        <i class="fas fa-external-link-alt"></i>
-                        <p>Click to Verify</p>
-                    </div>
-                    <div class="achievement-info">
-                        <h3>DevOps Meets AI</h3>
-                        <p class="issuer">Hands-on session on AI-driven DevOps & Cloud Integration – AWS Cloud Club,
-                            Parul University (NAAC A++)</p>
-                        <p class="date">June 2025</p>
-                        <p class="credential">Parul University × AWS Cloud Club</p>
-                    </div>
-                </div> -->
-
-                <!-- <div class="achievement-card bg-cover" style="--card-bg: url('images/hacathonlogo.png');"
-                    onclick="window.open('images/vadodarahacathonparticipation.jpg', '_blank')">
-
-                    <div class="achievement-overlay">
-                        <i class="fas fa-external-link-alt"></i>
-                        <p>Click to Verify</p>
-                    </div>
-                    <div class="achievement-info">
-                        <h3>Vadodara Hackathon 6.0</h3>
-                        <p class="issuer">
-                            Participated in a multi-day hackathon focused on innovation, problem-solving, and teamwork –
-                            Parul Innovation & Entrepreneurship Research Centre
-                        </p>
-                        <p class="date">September 2025</p>
-                        <p class="credential">PIERC × Parul University</p>
-                    </div>
-                </div> -->
-
-                <!-- <div class="achievement-card bg-cover" style="--card-bg: url('images/NationBuild.png');"
-                    onclick="window.open('https://unstop.com/certificate-preview/4abeeea3-74d9-48fd-9330-7ecd9b37b788', '_blank')">
-
-                    <div class="achievement-overlay">
-                        <i class="fas fa-external-link-alt"></i>
-                        <p>Click to Verify</p>
-                    </div>
-                    <div class="achievement-info">
-                        <h3>NationBuilding – Case Study Competition 2026</h3>
-                        <p class="issuer">
-                            Certified for Participation in the Online Quiz Round – NationBuilding Case Study Competition
-                            2026
-                            Conducted on Unstop 2026
-                        </p>
-                        <p class="date">January 2026</p>
-                        <p class="credential">Unstop × NationBuilding</p>
-                    </div>
-                </div> -->
-
-
-
-                <div class="achievement-card bg-cover" style="--card-bg: url('images/gsoc.png');"
-                    onclick="window.open('images/GSSOC2024_Certificate.pdf', '_blank')">
-
-                    <div class="achievement-overlay">
-                        <i class="fas fa-external-link-alt"></i>
-                        <p>Click to View Certificate</p>
-                    </div>
-
-                    <div class="achievement-info">
-                        <h3>GirlScript Summer of Code 2024</h3>
-                        <p class="issuer">
-                            Open Source Contributor
-                        </p>
-                        <p class="date">October 2024</p>
-                        <p class="credential">
-                            Contributed code enhancements and technical documentation across open-source projects using
-                            Git, GitHub, and Agile development practices.
-                        </p>
-                    </div>
-                </div>
-
-
-                <div class="achievement-card bg-cover" style="--card-bg: url('images/gate.png');"
-                    onclick="window.open('images/GATE2026_Scorecard.pdf', '_blank')">
-
-                    <div class="achievement-overlay">
-                        <i class="fas fa-external-link-alt"></i>
-                        <p>Click to View Scorecard</p>
-                    </div>
-
-                    <div class="achievement-info">
-                        <h3>GATE 2026 – Data Science & Artificial Intelligence</h3>
-                        <p class="issuer">
-                            Qualified the Graduate Aptitude Test in Engineering (GATE) 2026
-                        </p>
-                        <p class="date">March 2026</p>
-                        <p class="credential">
-                            AIR 14,761 • Ranked among 69,242+ candidates nationwide
-                        </p>
-                    </div>
-                </div>
-
-
-                <div class="achievement-card bg-cover" style="--card-bg: url('images/adobe-logo.png');"
-                    onclick="window.open('images/AdobeHackathon.png', '_blank')">
-
-                    <div class="achievement-overlay">
-                        <i class="fas fa-external-link-alt"></i>
-                        <p>Click to Verify</p>
-                    </div>
-
-                    <div class="achievement-info">
-                        <h3>Adobe India Hackathon – Round 1</h3>
-                        <p class="issuer">
-                            Certificate of Participation for Round 1 (Online MCQ Assessment + Coding)
-                        </p>
-                        <p class="date">2025</p>
-                        <p class="credential">Adobe × Unstop</p>
-                    </div>
-                </div>
-
-
-                <div class="achievement-card bg-cover" style="--card-bg: url('images/tvs.png');"
-                    onclick="window.open('images/TVSCreditEPIC7.png', '_blank')">
-
-                    <div class="achievement-overlay">
-                        <i class="fas fa-external-link-alt"></i>
-                        <p>Click to Verify</p>
-                    </div>
-
-                    <div class="achievement-info">
-                        <h3>TVS Credit EPIC 7.0 – Strategy Challenge</h3>
-                        <p class="issuer">
-                            Certificate of Participation in the EPIC 7.0 Strategy Challenge
-                        </p>
-                        <p class="date">September 2025</p>
-                        <p class="credential">TVS Credit × EPIC 7.0</p>
-                    </div>
-                </div>
-
-
-
-                <div class="achievement-card bg-cover" style="--card-bg: url('images/codeclub.png');"
-                    onclick="window.open('images/CodeClash_Certificate.pdf', '_blank')">
-
-                    <div class="achievement-overlay">
-                        <i class="fas fa-external-link-alt"></i>
-                        <p>Click to Verify</p>
-                    </div>
-
-                    <div class="achievement-info">
-                        <h3>CodeClash: The August Arena</h3>
-                        <p class="issuer">
-                            Certificate of Excellence – Ranked <strong>528th</strong> in Foundations Round (MCQ)
-                        </p>
-                        <p class="date">August 2025</p>
-                        <p class="credential">Lets Code Community × Unstop</p>
-                    </div>
-                </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- projects -->
-
-    <!-- projects -->
-
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
-
-            <!-- Filter Buttons -->
-            <div class="filter-container">
-                <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="development">Development</button>
-                <button class="filter-btn" data-filter="analytics">Analytics</button>
-                <button class="filter-btn" data-filter="aiml">AI/ML</button>
-                <button class="filter-btn" data-filter="casestudy">Case Studies</button>
-            </div>
-
-            <div class="projects-grid">
-
-
-                <!-- Forest Fire Prediction - AI/ML
-                <div class="project-card bg-cover" data-category="aiml"
-                    style="--card-bg: url('images/ForestFirePrediction.jpg');">
-                    <div class="project-info">
-                        <span class="project-category">AI/ML Project</span>
-                        <h3>Forest Fire Prediction</h3>
-                        <p>A data science and ML project analyzing the Algerian Forest Fire dataset with data cleaning,
-                            visualization, and multiple regression models (Linear, Lasso, Ridge, Elastic Net) to predict
-                            fire metrics.</p>
-                        <div class="project-tech">
-                            <span>Pandas</span>
-                            <span>Numpy</span>
-                            <span>Matplotlib</span>
-                            <span>Seaborn</span>
-                            <span>scikit-learn</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://forestfireprediction-5o4e.onrender.com/" target="_blank"
-                                class="btn btn-sm">View Demo</a>
-                            <a href="https://github.com/AnmolPatel20/ForestFirePrediction" target="_blank"
-                                class="btn btn-sm btn-outline">Source Code</a>
-                        </div>
-                    </div>
-                </div> -->
-
-
-                <!-- Medi Meet - Development -->
-                <div class="project-card bg-cover" data-category="development"
-                    style="--card-bg: url('images/medimeet.png');">
-
-                    <div class="project-info">
-                        <span class="project-category">Full Stack Development</span>
-
-                        <h3>Medi Meet – Telemedicine Platform</h3>
-
-                        <p>
-                            A production-ready telemedicine platform enabling doctor discovery,
-                            credit-based appointment booking, and secure real-time video consultations.
-                            Built with a scalable architecture featuring role-based authentication,
-                            WebRTC communication, and an automated appointment management system.
-                        </p>
-
-                        <div class="project-tech">
-                            <span>Next.js 15</span>
-                            <span>React</span>
-                            <span>PostgreSQL</span>
-                            <span>Prisma ORM</span>
-                            <span>Clerk OAuth</span>
-                            <span>Vonage API</span>
-                            <span>Tailwind CSS</span>
-                        </div>
-
-                        <div class="project-links">
-                            <a href="https://medi-meet-three.vercel.app/" target="_blank" class="btn btn-sm">Live
-                                Demo</a>
-
-                            <a href="https://github.com/Yash-Padme/Medi_Meet" target="_blank"
-                                class="btn btn-sm btn-outline">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-
-
-
-                <!-- PadmeGPT - Development -->
-                <div class="project-card bg-cover" data-category="development"
-                    style="--card-bg: url('images/padmegpt.png');">
-
-                    <div class="project-info">
-                        <span class="project-category">AI-Powered Full-Stack Application</span>
-
-                        <h3>PadmeGPT – Interactive AI Chat Application</h3>
-
-                        <p>
-                            A full-stack AI chat platform featuring persistent multi-thread conversations,
-                            real-time AI responses, Markdown rendering, and secure conversation history.
-                            Built with a scalable client-server architecture for an intuitive and responsive
-                            user experience.
-                        </p>
-
-                        <div class="project-tech">
-                            <span>React</span>
-                            <span>Node.js</span>
-                            <span>Express.js</span>
-                            <span>MongoDB</span>
-                            <span>Gemini API</span>
-                            <span>Context API</span>
-                            <span>Markdown</span>
-                        </div>
-
-                        <div class="project-links">
-                            <a href="https://your-live-demo-link.com" target="_blank" class="btn btn-sm">Live Demo</a>
-
-                            <a href="https://github.com/Yash-Padme/PadmeGPT" target="_blank"
-                                class="btn btn-sm btn-outline">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Jadoo - Development -->
-                <div class="project-card bg-cover" data-category="development"
-                    style="--card-bg: url('images/jadoo.png');">
-
-                    <div class="project-info">
-                        <span class="project-category">Full-Stack Web Application</span>
-
-                        <h3>Jadoo – AR/VR Real Estate Platform</h3>
-
-                        <p>
-                            A modern real estate platform delivering immersive virtual property tours,
-                            AI-powered property assistance, and secure booking workflows. Built with a
-                            scalable MERN architecture to enhance property discovery and user engagement.
-                        </p>
-
-                        <div class="project-tech">
-                            <span>React</span>
-                            <span>Redux</span>
-                            <span>Express.js</span>
-                            <span>MongoDB</span>
-                            <span>Tailwind CSS</span>
-                            <span>Web Speech API</span>
-                            <span>REST API</span>
-                        </div>
-
-                        <div class="project-links">
-                            <a href="https://jadoo-ar-vr-real-estate-platform-frontend.onrender.com" target="_blank"
-                                class="btn btn-sm">Live Demo</a>
-
-                            <a href="https://github.com/Yash-Padme/Jadoo--AR-VR-Real-Estate-Platform" target="_blank"
-                                class="btn btn-sm btn-outline">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-
-
-                <!-- CRS Credit Risk Scorecard - Analytics -->
-                <div class="project-card bg-cover" data-category="analytics" style="--card-bg: url('images/crs.png');">
-
-                    <div class="project-info">
-                        <span class="project-category">Analytics Project</span>
-
-                        <h3>CRS Credit Risk Scorecard</h3>
-
-                        <p>
-                            An end-to-end credit risk assessment platform that predicts applicant
-                            creditworthiness using statistical modeling and machine learning.
-                            Features an interactive Streamlit interface for real-time risk evaluation
-                            and data-driven lending decisions.
-                        </p>
-
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>Scikit-learn</span>
-                            <span>Pandas</span>
-                            <span>Statistical Modeling</span>
-                            <span>Streamlit</span>
-                            <span>Feature Engineering</span>
-                            <span>Machine Learning</span>
-                        </div>
-
-                        <div class="project-links">
-                            <a href="https://crs-credit-risk-scorecard-project-yashpadme.streamlit.app/" target="_blank"
-                                class="btn btn-sm">Live Demo</a>
-
-                            <a href="https://github.com/Yash-Padme/CRS_Credit-Risk-Scorecard-Project" target="_blank"
-                                class="btn btn-sm btn-outline">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- E-Tailing Customer Segmentation - Analytics -->
-                <div class="project-card bg-cover" data-category="analytics"
-                    style="--card-bg: url('images/etailing.png');">
-                    <div class="project-info">
-                        <span class="project-category">Analytics Project</span>
-                        <h3>E-Tailing Customer Segmentation</h3>
-                        <p>A customer segmentation project using machine learning and statistical analysis to identify
-                            distinct customer groups in e-commerce data, enabling targeted marketing strategies and
-                            personalized customer experiences.</p>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>Pandas</span>
-                            <span>Scikit-learn</span>
-                            <span>Data Analysis</span>
-                            <span>Clustering</span>
-                            <span>Matplotlib</span>
-                            <span>Seaborn</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Yash-Padme/E-Tailing-Customer-Segmentation" target="_blank"
-                                class="btn btn-sm">View Project</a>
-                            <a href="https://github.com/Yash-Padme/E-Tailing-Customer-Segmentation" target="_blank"
-                                class="btn btn-sm btn-outline">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- Vendor Performance and Profitability Analysis - Analytics -->
-                <div class="project-card bg-cover" data-category="analytics"
-                    style="--card-bg: url('images/vendor.png');">
-                    <div class="project-info">
-                        <span class="project-category">Analytics Project</span>
-                        <h3>Vendor Performance & Profitability Analysis</h3>
-                        <p>A comprehensive vendor analysis project that evaluates vendor performance metrics,
-                            profitability trends, and operational efficiency using advanced data analysis techniques.
-                            Includes KPI tracking, comparative analysis, and actionable business insights for vendor
-                            management.</p>
-                        <div class="project-tech">
-                            <span>Python</span>
-                            <span>Pandas</span>
-                            <span>Data Analysis</span>
-                            <span>Business Intelligence</span>
-                            <span>Performance Metrics</span>
-                            <span>Data Visualization</span>
-                            <span>Financial Analysis</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Yash-Padme/Vendor-Performance-and-Profitability-Analysis"
-                                target="_blank" class="btn btn-sm">View Project</a>
-                            <a href="https://github.com/Yash-Padme/Vendor-Performance-and-Profitability-Analysis"
-                                target="_blank" class="btn btn-sm btn-outline">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BRM Case Study - ITC Hotels - Case Studies -->
-                <!-- <div class="project-card bg-cover" data-category="casestudy"
-                    style="--card-bg: url('images/brm-case-study.jpg');">
-                    <div class="project-info">
-                        <span class="project-category">Case Study</span>
-                        <h3>BRM Case Study - ITC Hotels</h3>
-                        <p>A comprehensive Business Relationship Management case study analyzing ITC Hotels' customer
-                            relationship strategies, operational efficiency, and service excellence. Includes strategic
-                            analysis, performance metrics, and recommendations for enhancing customer experience and
-                            profitability.</p>
-                        <div class="project-tech">
-                            <span>Business Analysis</span>
-                            <span>BRM Strategy</span>
-                            <span>Hospitality</span>
-                            <span>Case Study Research</span>
-                            <span>Strategic Management</span>
-                            <span>Customer Relations</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Yash-Padme/Case-Studies/tree/main/MBA_Case-Studies"
-                                target="_blank" class="btn btn-sm">View Case Study</a>
-                            <a href="https://github.com/Yash-Padme/Case-Studies" target="_blank"
-                                class="btn btn-sm btn-outline">GitHub</a>
-                        </div>
-                    </div>
-                </div> -->
-
-
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- certificates -->
-
-    <section id="certificates" class="certificates">
-        <div class="container">
-            <h2 class="section-title">Certifications</h2>
-            <div class="certificates-grid">
-                <!-- <div class="certificate-card"
-                    onclick="window.open('https://www.life-global.org/certificate/2d009291-b0f5-4572-99e8-ae0481806b53', '_blank')">
-                    <div class="certificate-image">
-                        <img src="images/certificate1.jpg" alt="Data Science & Analytics">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Data Science & Analytics</h3>
-                        <p class="issuer">HP - HP-Life</p>
-                        <p class="date">Issued: July 2025</p>
-                        <p class="credential">Credential ID: 2d009291-b0f5-4572-99e8-ae0481806b53</p>
-                    </div>
-                </div>
-
-                <div class="certificate-card"
-                    onclick="window.open('https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/MyXvBcppsW2FkNYCX_ifobHAoMjQs9s6bKS_rPkqX52ZxXQCEQvJT_1758877731635_completion_certificate.pdf', '_blank')">
-                    <div class="certificate-image">
-                        <img src="images/certificate2.jpg"
-                            alt="Data Visualisation: Empowering Business with Effective Insights">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Data Visualisation: Empowering Business with Effective Insights</h3>
-                        <p class="issuer">TATA - Forage</p>
-                        <p class="date">Issued: September 2025</p>
-                        <p class="credential">Credential ID: 9TDMxjrNWmWkZfSwc</p>
-                    </div>
-                </div>
-
-                <div class="certificate-card"
-                    onclick="window.open('https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_rPkqX52ZxXQCEQvJT_1751732131411_completion_certificate.pdf', '_blank')">
-                    <div class="certificate-image">
-                        <img src="images/certificate3.jpg" alt="Data Analytics Job Simulation">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Data Analytics Job Simulation</h3>
-                        <p class="issuer">Deloitte - Forage</p>
-                        <p class="date">Issued: July 2025</p>
-                        <p class="credential">Credential ID: foBQbH7q5fXz5baWx</p>
-                    </div>
-                </div>
-
-                <div class="certificate-card"
-                    onclick="window.open('https://www.geeksforgeeks.org/certificate/ccc6e4f6e883ea80191e43697baad386', '_blank')">
-                    <div class="certificate-image">
-                        <img src="images/GFG(DataWarehousing).png" alt="Data Warehousing Skill Up">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Data Warehousing Skill Up</h3>
-                        <p class="issuer">GeeksforGeeks (Nation Skill Up)</p>
-                        <p class="date">Issued: December 2025</p>
-                        <p class="credential">Credential ID: ccc6e4f6e883ea80191e43697baad386</p>
-                    </div>
-                </div>
-
-                <div class="certificate-card" onclick="window.open('https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_rPkqX52ZxXQCEQvJT_1767367502492_completion_certificate.pdf', '_blank')">
-                    <div class="certificate-image">
-                        <img src="images/GenAI(TATA).jpg" alt="GenAI Powered Data Analytics Job Simulation">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-
-                    <div class="certificate-info">
-                        <h3>GenAI Powered Data Analytics Job Simulation</h3>
-                        <p class="issuer">TATA - Forage</p>
-                        <p class="date">Issued: January 2026</p>
-                        <p class="credential">Credential ID: rPkqX52ZxXQCEQvJT</p>
-                    </div>
-                </div>
-
-
-                <div class="certificate-card"
-                    onclick="window.open('https://www.theforage.com/completion-certificates/Sj7temL583QAYpHXD/bWqaecPDbYAwSDqJy_Sj7temL583QAYpHXD_rPkqX52ZxXQCEQvJT_1767023204325_completion_certificate.pdf', '_blank')">
-                    <div class="certificate-image">
-                        <img src="images/QR(JPMorgan).png" alt="Quantitative Research Job Simulation Certificate">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Quantitative Research Job Simulation</h3>
-                        <p class="issuer">J.P. Morgan Chase & Co. - Forage</p>
-                        <p class="date">Issued: December 2025</p>
-                        <p class="credential">Credential ID: rPkqX52ZxXQCEQvJT</p>
-                    </div>
-                </div>
-
-                <div class="certificate-card" onclick="window.open('https://simpli-web.app.link/e/m46klW0n5Yb')">
-                    <div class="certificate-image">
-                        <img src="images/NLPCertificate.jpg"
-                            alt="Natural Language Processing (NLP) and Text Mining Tutorial for Beginners">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Natural Language Processing (NLP) and Text Mining Tutorial for Beginners </h3>
-                        <p class="issuer">SimpliLearn - SkillUp</p>
-                        <p class="date">Issued: December 2025</p>
-                        <p class="credential">Certificate Code : 9542809</p>
-                    </div>
-                </div>
-
-                <div class="certificate-card"
-                    onclick="window.open('https://www.life-global.org/certificate/a4e05416-8748-48c0-a0b3-6d16805e5d0b')">
-                    <div class="certificate-image">
-                        <img src="images/Critical Thinking in the AI Era.jpg" alt="Critical Thinking in the AI Era">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Critical Thinking in the AI Era</h3>
-                        <p class="issuer">HP - HP-Life</p>
-                        <p class="date">Issued: December 2025</p>
-                        <p class="credential">Credential ID: a4e05416-8748-48c0-a0b3-6d16805e5d0b</p>
-                    </div>
-                </div>
-
-                <div class="certificate-card" onclick="window.open('images/TCS-SoftSkill.pdf')">
-                    <div class="certificate-image">
-                        <img src="images/TCSION.jpg" alt="Introduction to Soft Skills">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-                    <div class="certificate-info">
-                        <h3>Introduction to Soft Skills</h3>
-                        <p class="issuer">TCS iON (Tata Consultancy Services)</p>
-                        <p class="date">Issued: December 2025</p>
-                        <p class="credential">Certificate ID: 66790-29652219-1016</p>
-                    </div>
-                </div> -->
-
-
-                <div class="certificate-card" onclick="window.open('images/Forage_Software_Engineering.pdf', '_blank')">
-
-                    <div class="certificate-image">
-                        <img src="images/Forage_Software_Engineering.jpg"
-                            alt="Software Engineering Job Simulation Certificate">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-
-                    <div class="certificate-info">
-                        <h3>Software Engineering Job Simulation</h3>
-                        <p class="issuer">Forage (Virtual Experience)</p>
-                        <p class="date">Issued: October 2025</p>
-                        <p class="credential">Issued by Forage</p>
-                    </div>
-                </div>
-
-
-
-                <div class="certificate-card" onclick="window.open('images/Forage_Data_Visualisation.pdf', '_blank')">
-
-                    <div class="certificate-image">
-                        <img src="images/Forage_Data_Visualisation.jpg"
-                            alt="Data Visualisation Empowering Business with Effective Insights Certificate">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-
-                    <div class="certificate-info">
-                        <h3>Data Visualisation: Empowering Business with Effective Insights</h3>
-                        <p class="issuer">Forage (Virtual Experience)</p>
-                        <p class="date">Issued: March 2025</p>
-                        <p class="credential">Issued by Forage</p>
-                    </div>
-                </div>
-
-
-                <div class="certificate-card" onclick="window.open('images/100xDevs_MERN_Certificate.png', '_blank')">
-
-                    <div class="certificate-image">
-                        <img src="images/100xDevs_MERN_Certificate.png"
-                            alt="0-1 MERN Full Stack Web Development Certificate - 100xDevs">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-
-                    <div class="certificate-info">
-                        <h3>0–1 MERN Full Stack Web Development</h3>
-                        <p class="issuer">100xDevs</p>
-                        <p class="date">Completed: June 2024</p>
-                        <p class="credential">Certificate of Achievement</p>
-                    </div>
-                </div>
-
-
-                <div class="certificate-card" onclick="window.open('images/ApnaCollege_Alpha_DSA.pdf', '_blank')">
-
-                    <div class="certificate-image">
-                        <img src="images/ApnaCollege_Alpha_DSA.jpg" alt="Alpha DSA with C++ Certificate - Apna College">
-                        <div class="certificate-overlay">
-                            <i class="fas fa-external-link-alt"></i>
-                            <p>Click to Verify</p>
-                        </div>
-                    </div>
-
-                    <div class="certificate-info">
-                        <h3>Alpha: DSA with C++</h3>
-                        <p class="issuer">Apna College</p>
-                        <p class="date">Issued: 2024</p>
-                        <p class="credential">Certificate of Completion</p>
-                    </div>
-                </div>
-
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- contact -->
-
-
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contact Me</h2>
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <p class="contact-subtitle">I’m Open to Internships, Full-Time Roles, Freelance Projects, and
-                        Collaborations. Feel Free to Reach Out.</p>
-
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <p>yashpadme13@gmail.com</p>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <p>Burhanpur, Madhya Pradesh, India</p>
-                    </div>
-
-                    <div class="contact-social-links">
-                        <a href="https://github.com/Yash-Padme" target="_blank" aria-label="GitHub"><i
-                                class="fab fa-github"></i></a>
-                        <a href="https://leetcode.com/u/yash_padme02/" target="_blank" aria-label="Email via Gmail"><i
-                                class="fa-solid fa-code"></i></a>
-                        <a href="https://linkedin.com/in/yashpadme" target="_blank" aria-label="LinkedIn"><i
-                                class="fab fa-linkedin"></i></a>
-                        <!-- <a href="https://www.youtube.com/@AnmolPy" target="_blank" aria-label="YouTube"><i
-                                class="fab fa-youtube"></i></a> -->
-                        <a href="https://www.instagram.com/yash_padme11?igsh=MTFnbndyaWR4dWwzMw==" target="_blank"
-                            aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <!-- <a href="https://www.facebook.com/share/1B37YivzS3/" target="_blank" aria-label="Facebook"><i
-                                class="fab fa-facebook"></i></a> -->
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=inquiry.yashpadme13@gmail.com"
-                            target="_blank" aria-label="Email via Gmail"><i class="fa-solid fa-envelope"></i></a>
-
-
-
-                    </div>
-
-                    <div class="view-counter">
-                        <span><i class="fas fa-eye"></i> Portfolio Views: </span>
-                        <!-- The badge automatically increments every time the page loads -->
-                        <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fyash-padme.github.io%2FPortfolio&countColor=%23007bff&labelStyle=none"
-                            alt="Visitor Count" />
-                    </div>
-                </div>
-
-
-                <div class="contact-form-container">
-                    <form action="https://formspree.io/f/xzddzevk" method="POST" class="contact-form">
-                        <input type="hidden" name="access_key" value="e47c3dce-a8ec-43a5-a539-e304a97070aa">
-                        <input type="checkbox" name="botcheck" style="display:none">
-                        <div class="form-group">
-                            <input type="text" name="name" placeholder=" " required>
-                            <label>Your Name</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" name="email" placeholder=" " required>
-                            <label>Your Email</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" name="subject" placeholder=" " required>
-                            <label>Subject</label>
-                        </div>
-                        <div class="form-group">
-                            <textarea name="message" rows="5" placeholder=" " required></textarea>
-                            <label>Your Message</label>
-                        </div>
-                        <button type="submit" class="btn btn-submit">
-                            Send Message <i class="fas fa-paper-plane"></i>
+                        <button type="button" class="btn btn-ghost" id="download-resume-btn">
+                            <i class="fa-solid fa-download" aria-hidden="true"></i>
+                            <span>Download CV</span>
                         </button>
+                    </div>
+
+                    <div class="social-row" aria-label="Professional profiles">
+                        <a href="https://github.com/Yash-Padme" target="_blank" rel="noopener noreferrer"
+                            aria-label="GitHub profile" title="GitHub">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/yashpadme" target="_blank" rel="noopener noreferrer"
+                            aria-label="LinkedIn profile" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://leetcode.com/u/yash_padme/" target="_blank" rel="noopener noreferrer"
+                            aria-label="LeetCode profile" title="LeetCode">
+                            <i class="fa-solid fa-code" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://codolio.com/profile/yashpadme" target="_blank" rel="noopener noreferrer"
+                            aria-label="Codolio profile" title="Codolio">
+                            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        </a>
+                        <a href="mailto:yashpadme13@gmail.com" aria-label="Send email to yashpadme13@gmail.com"
+                            title="Email">
+                            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="portrait-frame">
+                        <img src="images/yash.jpg" alt="Portrait of Yash Padme" class="portrait-img"
+                            decoding="async">
+                        <div class="portrait-badge badge-top">
+                            <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+                            <span>SDE &middot; Data &middot; MBA</span>
+                        </div>
+                        <div class="portrait-badge badge-bottom">
+                            <span class="badge-strong">CGPA 7.42</span>
+                            <span class="badge-sub">Graduating Apr 2027</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick credibility strip right under hero -->
+            <div class="container">
+                <div class="proof-strip reveal">
+                    <div class="proof-item">
+                        <span class="proof-value">IIIT Gwalior</span>
+                        <span class="proof-label">B.Tech (IT) + MBA &middot; Apr 2027</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-value">7.42 / 10</span>
+                        <span class="proof-label">Current Integrated CGPA</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-value">2 Internships</span>
+                        <span class="proof-label">Data Systems &amp; Product Analytics</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-value">50K+ Events</span>
+                        <span class="proof-label">Processed Across 30+ D2C Brands</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT ================= -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">01 // About</span>
+                    <h2>Engineering first, grounded in business impact.</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card card reveal">
+                        <p class="lead">
+                            I’m a final-year Integrated <strong>B.Tech (IT) + MBA</strong> student at
+                            <strong>ABV-IIITM Gwalior</strong> graduating in <strong>April 2027</strong>.
+                        </p>
+                        <p>
+                            I started out building small utilities to solve everyday problems, and that habit stuck:
+                            start with the user problem, choose the simplest architecture that scales, and ship
+                            cleanly. On the engineering side, I work across <strong>React, Next.js, Node.js, Python,
+                                and PostgreSQL</strong>—focusing on maintainable code, API design, and dependable
+                            deployments.
+                        </p>
+                        <p>
+                            Because I’m also completing an MBA, I naturally think beyond tickets: data modeling with
+                            <strong>BigQuery &amp; dbt</strong>, tracking adoption metrics, estimating ROI, and making
+                            practical trade-offs between quality, speed, and business value.
+                        </p>
+                        <p class="about-foot">
+                            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                            Outside code &amp; dashboards, I enjoy traveling to new cities and tracking down the best
+                            local food.
+                        </p>
+                    </div>
+
+                    <aside class="profile-meta card reveal" aria-label="Profile snapshot">
+                        <h3>Quick Snapshot</h3>
+                        <dl class="meta-list">
+                            <div>
+                                <dt>Primary Focus</dt>
+                                <dd>Software Development (SDE)</dd>
+                            </div>
+                            <div>
+                                <dt>Secondary Focus</dt>
+                                <dd>Data &amp; Product Analytics</dd>
+                            </div>
+                            <div>
+                                <dt>Degree</dt>
+                                <dd>Integrated B.Tech (IT) + MBA</dd>
+                            </div>
+                            <div>
+                                <dt>Institute</dt>
+                                <dd>ABV-IIITM Gwalior</dd>
+                            </div>
+                            <div>
+                                <dt>Graduation</dt>
+                                <dd>April 2027</dd>
+                            </div>
+                            <div>
+                                <dt>Current CGPA</dt>
+                                <dd>7.42 / 10</dd>
+                            </div>
+                            <div>
+                                <dt>Based In</dt>
+                                <dd>Gwalior / Burhanpur, India</dd>
+                            </div>
+                            <div>
+                                <dt>Exam Highlight</dt>
+                                <dd>GATE 2026 (DA) Qualified</dd>
+                            </div>
+                        </dl>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EXPERIENCE ================= -->
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">02 // Experience</span>
+                    <h2>Industry internships &amp; open-source work.</h2>
+                </div>
+
+                <div class="timeline">
+                    <!-- Exp 1 (expanded by default) -->
+                    <article class="timeline-item reveal">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="exp-card card">
+                            <button type="button" class="exp-header" aria-expanded="true">
+                                <div>
+                                    <span class="exp-tag">Internship</span>
+                                    <h3>Software Engineer Intern — Data Systems</h3>
+                                    <p class="exp-company">Prashant Kumar LTD &middot; Remote</p>
+                                </div>
+                                <div class="exp-right">
+                                    <span class="exp-date">Apr 2026 – Jul 2026</span>
+                                    <i class="fa-solid fa-chevron-down exp-chevron" aria-hidden="true"></i>
+                                </div>
+                            </button>
+                            <div class="exp-body is-open">
+                                <ul>
+                                    <li>Built an automated <strong>ELT pipeline</strong> migrating manual spreadsheet
+                                        data into <strong>Google BigQuery</strong>, removing repetitive ingestion work.
+                                    </li>
+                                    <li>Developed <strong>dbt models</strong> with a standardized <strong>Semantic
+                                            Layer</strong> to keep KPI definitions consistent across reports.</li>
+                                    <li>Implemented <strong>SCD Type 2</strong> tracking with <strong>MD5
+                                            hashing</strong> for privacy-aware historical customer records.</li>
+                                    <li>Shipped an <strong>RFM customer segmentation model</strong> using
+                                        <strong>Python &amp; K-Means</strong> to power targeted marketing workflows.
+                                    </li>
+                                    <li>Automated tests and deploys via <strong>GitHub Actions CI/CD</strong> alongside
+                                        a daily-refreshing executive dashboard.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exp 2 (expanded by default) -->
+                    <article class="timeline-item reveal">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="exp-card card">
+                            <button type="button" class="exp-header" aria-expanded="true">
+                                <div>
+                                    <span class="exp-tag">Internship</span>
+                                    <h3>Product Analytics Intern</h3>
+                                    <p class="exp-company">Eéna Private Limited &middot; Hybrid (Gwalior)</p>
+                                </div>
+                                <div class="exp-right">
+                                    <span class="exp-date">Sep 2025 – Feb 2026</span>
+                                    <i class="fa-solid fa-chevron-down exp-chevron" aria-hidden="true"></i>
+                                </div>
+                            </button>
+                            <div class="exp-body is-open">
+                                <ul>
+                                    <li>Engineered near real-time pipelines using <strong>SQL, BigQuery, dbt, and GitHub
+                                            Actions</strong> processing <strong>50,000+ shopper event records</strong>.
+                                    </li>
+                                    <li>Designed low-latency aggregation queries for impressions, qualified views, CTA
+                                        clicks, and CTR across device, country, and time cohorts.</li>
+                                    <li>Proposed a <strong>“Templates” feature</strong> after spotting onboarding
+                                        friction, reducing time-to-first-widget for D2C brands.</li>
+                                    <li>Performed <strong>Python/Pandas EDA</strong> on Video SEO adoption and drop-offs
+                                        in the Google Search Console sitemap flow.</li>
+                                    <li>Verified zero page-speed regression from an async one-line embed script and
+                                        correlated Schema markup with organic ROI for <strong>30+ D2C brands</strong>.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exp 3 -->
+                    <article class="timeline-item reveal">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="exp-card card">
+                            <button type="button" class="exp-header" aria-expanded="false">
+                                <div>
+                                    <span class="exp-tag">Freelance</span>
+                                    <h3>Freelance Web Developer</h3>
+                                    <p class="exp-company">Ayushi’s Cake &middot; Remote</p>
+                                </div>
+                                <div class="exp-right">
+                                    <span class="exp-date">May 2025</span>
+                                    <i class="fa-solid fa-chevron-down exp-chevron" aria-hidden="true"></i>
+                                </div>
+                            </button>
+                            <div class="exp-body">
+                                <ul>
+                                    <li>Built a responsive online cake-ordering storefront for a local bakery to launch
+                                        its digital presence.</li>
+                                    <li>Developed interactive product catalog components using <strong>HTML, CSS, and
+                                            JavaScript</strong> with mobile-first responsiveness.</li>
+                                    <li>Tested cross-browser layout consistency to keep browsing and ordering smooth on
+                                        phones and desktops.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exp 4 -->
+                    <article class="timeline-item reveal">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="exp-card card">
+                            <button type="button" class="exp-header" aria-expanded="false">
+                                <div>
+                                    <span class="exp-tag">Open Source</span>
+                                    <h3>Open Source Contributor</h3>
+                                    <p class="exp-company">GirlScript Summer of Code (GSSoC) &middot; Remote</p>
+                                </div>
+                                <div class="exp-right">
+                                    <span class="exp-date">May 2024 – Aug 2024</span>
+                                    <i class="fa-solid fa-chevron-down exp-chevron" aria-hidden="true"></i>
+                                </div>
+                            </button>
+                            <div class="exp-body">
+                                <ul>
+                                    <li>Resolved bugs and improved feature stability across multiple community
+                                        repositories.</li>
+                                    <li>Refined technical documentation to speed up onboarding for new contributors.
+                                    </li>
+                                    <li>Worked through standard <strong>Git/GitHub workflows</strong> including issues,
+                                        PRs, and maintainer code reviews.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROJECTS ================= -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">03 // Projects &amp; Case Studies</span>
+                    <h2>Selected software builds, analytics &amp; MBA case work.</h2>
+                </div>
+
+                <!-- Filter controls (every tab maps to real cards—no empty tabs) -->
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn is-active" data-filter="all" role="tab"
+                        aria-selected="true">All <span class="count">7</span></button>
+                    <button type="button" class="filter-btn" data-filter="sde" role="tab"
+                        aria-selected="false">Full-Stack / SDE <span class="count">3</span></button>
+                    <button type="button" class="filter-btn" data-filter="analytics" role="tab"
+                        aria-selected="false">Analytics &amp; ML <span class="count">3</span></button>
+                    <button type="button" class="filter-btn" data-filter="casestudy" role="tab"
+                        aria-selected="false">Case Studies <span class="count">1</span></button>
+                </div>
+
+                <div class="projects-grid" id="projects-grid">
+                    <!-- 1. Medi Meet (SDE Featured) -->
+                    <article class="project-card card reveal" data-category="sde" data-project-id="medimeet">
+                        <div class="project-media">
+                            <img src="images/medimeet.png" alt="Medi Meet telemedicine platform preview" loading="lazy">
+                            <span class="media-badge">Featured &middot; SDE</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-kicker">Full-Stack Telemedicine</span>
+                            <h3>Medi Meet</h3>
+                            <p>Production telemedicine platform with doctor discovery, credit-based booking, role-based
+                                auth, and real-time WebRTC video consultations.</p>
+                            <ul class="tag-list">
+                                <li>Next.js 15</li>
+                                <li>PostgreSQL</li>
+                                <li>Prisma</li>
+                                <li>Vonage API</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link details-trigger" data-project-id="medimeet">
+                                    Details <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://medi-meet-three.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                    class="btn-link">Live Demo</a>
+                                <a href="https://github.com/Yash-Padme/Medi_Meet" target="_blank"
+                                    rel="noopener noreferrer" class="btn-link muted">Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. Jadoo (SDE) -->
+                    <article class="project-card card reveal" data-category="sde" data-project-id="jadoo">
+                        <div class="project-media">
+                            <img src="images/jadoo.png" alt="Jadoo AR/VR real estate platform preview" loading="lazy">
+                            <span class="media-badge">Full-Stack</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-kicker">MERN &middot; AR/VR</span>
+                            <h3>Jadoo Real Estate</h3>
+                            <p>Virtual property-tour platform pairing immersive 360° views, voice-assisted property
+                                search, and end-to-end booking flows.</p>
+                            <ul class="tag-list">
+                                <li>React</li>
+                                <li>Redux</li>
+                                <li>Express.js</li>
+                                <li>MongoDB</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link details-trigger" data-project-id="jadoo">
+                                    Details <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://jadoo-ar-vr-real-estate-platform-frontend.onrender.com"
+                                    target="_blank" rel="noopener noreferrer" class="btn-link">Live Demo</a>
+                                <a href="https://github.com/Yash-Padme/Jadoo--AR-VR-Real-Estate-Platform"
+                                    target="_blank" rel="noopener noreferrer" class="btn-link muted">Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. PadmeGPT (SDE) -->
+                    <article class="project-card card reveal" data-category="sde" data-project-id="padmegpt">
+                        <div class="project-media light-frame">
+                            <img src="images/padmegpt.png" alt="PadmeGPT AI chat application illustration"
+                                loading="lazy">
+                            <span class="media-badge">AI App</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-kicker">AI Full-Stack App</span>
+                            <h3>PadmeGPT</h3>
+                            <p>Multi-thread AI chat platform built on the Gemini API with persistent MongoDB history,
+                                real-time responses, and clean Markdown rendering.</p>
+                            <ul class="tag-list">
+                                <li>React</li>
+                                <li>Node.js</li>
+                                <li>MongoDB</li>
+                                <li>Gemini API</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link details-trigger" data-project-id="padmegpt">
+                                    Details <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://github.com/Yash-Padme/PadmeGPT" target="_blank"
+                                    rel="noopener noreferrer" class="btn-link">Source Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. CRS Credit Risk Scorecard (Analytics) -->
+                    <article class="project-card card reveal" data-category="analytics" data-project-id="crs">
+                        <div class="project-media light-frame">
+                            <img src="images/crs.png" alt="CRS Credit Risk Scorecard preview" loading="lazy">
+                            <span class="media-badge">Featured &middot; Analytics</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-kicker">FinTech &middot; ML</span>
+                            <h3>CRS Credit Risk Scorecard</h3>
+                            <p>End-to-end creditworthiness scoring model with feature engineering and an interactive
+                                Streamlit dashboard for real-time lending risk checks.</p>
+                            <ul class="tag-list">
+                                <li>Python</li>
+                                <li>Scikit-learn</li>
+                                <li>Pandas</li>
+                                <li>Streamlit</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link details-trigger" data-project-id="crs">
+                                    Details <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://crs-credit-risk-scorecard-project-yashpadme.streamlit.app/"
+                                    target="_blank" rel="noopener noreferrer" class="btn-link">Live App</a>
+                                <a href="https://github.com/Yash-Padme/CRS_Credit-Risk-Scorecard-Project"
+                                    target="_blank" rel="noopener noreferrer" class="btn-link muted">Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 5. E-Tailing Segmentation (Analytics) -->
+                    <article class="project-card card reveal" data-category="analytics" data-project-id="etailing">
+                        <div class="project-media light-frame">
+                            <img src="images/etailing.png" alt="E-Tailing customer segmentation illustration"
+                                loading="lazy">
+                            <span class="media-badge">Analytics</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-kicker">Customer Analytics</span>
+                            <h3>E-Tailing Segmentation</h3>
+                            <p>Unsupervised clustering analysis grouping e-commerce shoppers into actionable personas
+                                for targeted retention and campaign strategy.</p>
+                            <ul class="tag-list">
+                                <li>Python</li>
+                                <li>Clustering</li>
+                                <li>Scikit-learn</li>
+                                <li>Seaborn</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link details-trigger" data-project-id="etailing">
+                                    Details <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://github.com/Yash-Padme/E-Tailing-Customer-Segmentation" target="_blank"
+                                    rel="noopener noreferrer" class="btn-link">Repository</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 6. Vendor Performance (Analytics) -->
+                    <article class="project-card card reveal" data-category="analytics" data-project-id="vendor">
+                        <div class="project-media light-frame">
+                            <img src="images/vendor.png" alt="Vendor performance and profitability illustration"
+                                loading="lazy">
+                            <span class="media-badge">BI &amp; Finance</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-kicker">Business Intelligence</span>
+                            <h3>Vendor Performance Analysis</h3>
+                            <p>Evaluates supplier profitability, margin dispersion, and operational efficiency with KPI
+                                benchmarks to guide procurement decisions.</p>
+                            <ul class="tag-list">
+                                <li>Python</li>
+                                <li>Pandas</li>
+                                <li>KPI Modeling</li>
+                                <li>Visualization</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link details-trigger" data-project-id="vendor">
+                                    Details <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://github.com/Yash-Padme/Vendor-Performance-and-Profitability-Analysis"
+                                    target="_blank" rel="noopener noreferrer" class="btn-link">Repository</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 7. BRM Case Study — ITC Hotels (MBA Edge) -->
+                    <article class="project-card card reveal" data-category="casestudy" data-project-id="itc-brm">
+                        <div class="project-media editorial-cover">
+                            <div class="editorial-art">
+                                <span class="editorial-label">MBA CASE STUDY</span>
+                                <strong>ITC Hotels</strong>
+                                <span>Business Relationship Management</span>
+                            </div>
+                            <span class="media-badge">Strategy</span>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-kicker">Strategic Management</span>
+                            <h3>BRM Case Study — ITC Hotels</h3>
+                            <p>Analyzes hospitality customer-relationship strategy, service operations, and loyalty
+                                levers with practical recommendations for profitability.</p>
+                            <ul class="tag-list">
+                                <li>BRM Strategy</li>
+                                <li>Operations</li>
+                                <li>Market Research</li>
+                                <li>MBA</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button type="button" class="btn-link details-trigger" data-project-id="itc-brm">
+                                    Details <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </button>
+                                <a href="https://github.com/Yash-Padme/Case-Studies/tree/main/MBA_Case-Studies"
+                                    target="_blank" rel="noopener noreferrer" class="btn-link">Case Notes</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SKILLS ================= -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">04 // Technical Stack</span>
+                    <h2>Tools I build &amp; reason with.</h2>
+                </div>
+
+                <!-- Ordered SDE-first, then Full-Stack, Data Eng, Analytics/MBA -->
+                <div class="skills-grid">
+                    <article class="skill-card card reveal">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                            <h3>Core CS &amp; Languages</h3>
+                        </div>
+                        <ul class="tag-list">
+                            <li>C++</li>
+                            <li>Python</li>
+                            <li>JavaScript</li>
+                            <li>SQL</li>
+                            <li>HTML / CSS</li>
+                            <li>DSA</li>
+                            <li>OOP</li>
+                            <li>DBMS</li>
+                            <li>System Design</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card card reveal">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                            <h3>Full-Stack Engineering</h3>
+                        </div>
+                        <ul class="tag-list">
+                            <li>React.js</li>
+                            <li>Next.js 15</li>
+                            <li>Node.js</li>
+                            <li>Express.js</li>
+                            <li>Tailwind CSS</li>
+                            <li>Prisma ORM</li>
+                            <li>REST APIs</li>
+                            <li>Clerk OAuth / JWT</li>
+                            <li>Plaid &amp; Stripe</li>
+                            <li>Postman</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card card reveal">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+                            <h3>Data &amp; Cloud Systems</h3>
+                        </div>
+                        <ul class="tag-list">
+                            <li>PostgreSQL</li>
+                            <li>MySQL</li>
+                            <li>MongoDB</li>
+                            <li>NeonDB</li>
+                            <li>Google BigQuery</li>
+                            <li>dbt &amp; Semantic Layer</li>
+                            <li>ELT / SCD Type 2</li>
+                            <li>AWS (EC2, S3)</li>
+                            <li>Docker</li>
+                            <li>GitHub Actions</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-card card reveal">
+                        <div class="skill-head">
+                            <span class="skill-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+                            <h3>Analytics, ML &amp; MBA</h3>
+                        </div>
+                        <ul class="tag-list">
+                            <li>Pandas &amp; NumPy</li>
+                            <li>Scikit-learn</li>
+                            <li>TensorFlow / PyTorch</li>
+                            <li>Seaborn</li>
+                            <li>RFM &amp; Clustering</li>
+                            <li>Forecasting</li>
+                            <li>A/B Testing</li>
+                            <li>KPI &amp; Funnel Analysis</li>
+                            <li>Financial Analysis</li>
+                            <li>Agile / Strategy</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EDUCATION & LEADERSHIP ================= -->
+        <section id="education" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">05 // Education &amp; Leadership</span>
+                    <h2>Academic foundation &amp; campus impact.</h2>
+                </div>
+
+                <div class="edu-layout">
+                    <!-- Main degree card -->
+                    <article class="edu-card card reveal">
+                        <div class="edu-top">
+                            <div class="edu-icon" aria-hidden="true">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <div>
+                                <span class="exp-tag">Final Year &middot; Dual Degree</span>
+                                <h3>ABV-IIITM Gwalior</h3>
+                                <p class="edu-degree">Atal Bihari Vajpayee Indian Institute of Information Technology
+                                    and Management</p>
+                            </div>
+                        </div>
+
+                        <p class="edu-program">
+                            Integrated Post Graduate (IPG) — <strong>B.Tech in Information Technology + MBA</strong>
+                        </p>
+
+                        <div class="edu-metrics">
+                            <div class="metric-box">
+                                <span class="metric-label">Expected Graduation</span>
+                                <span class="metric-val">April 2027</span>
+                            </div>
+                            <div class="metric-box">
+                                <span class="metric-label">Current CGPA</span>
+                                <span class="metric-val">7.42 / 10</span>
+                            </div>
+                        </div>
+
+                        <p class="course-title">Key Coursework</p>
+                        <ul class="tag-list">
+                            <li>Data Structures &amp; Algorithms</li>
+                            <li>DBMS</li>
+                            <li>Operating Systems</li>
+                            <li>Computer Networks</li>
+                            <li>Software Engineering</li>
+                            <li>Data Warehousing</li>
+                            <li>Business Analytics</li>
+                            <li>Strategic Management</li>
+                            <li>Financial Management</li>
+                        </ul>
+                    </article>
+
+                    <!-- Campus leadership / POR -->
+                    <div class="leadership-stack">
+                        <article class="lead-card card reveal">
+                            <div class="lead-head">
+                                <h3>Technical Team Member</h3>
+                                <span class="exp-date">2024</span>
+                            </div>
+                            <p class="exp-company">Uthaan Club &middot; ABV-IIITM Gwalior</p>
+                            <p class="lead-desc">Maintained internal automation tools and event management platforms,
+                                streamlining team workflows for a <strong>30% gain in operational efficiency</strong>.
+                            </p>
+                        </article>
+
+                        <article class="lead-card card reveal">
+                            <div class="lead-head">
+                                <h3>Team Lead — Case Study Competition</h3>
+                                <span class="exp-date">2024</span>
+                            </div>
+                            <p class="exp-company">Infotsav 2024 &middot; Annual Technical Fest</p>
+                            <p class="lead-desc">Led a 6-member organizing team end-to-end across registrations,
+                                logistics, and judging for <strong>500+ participating students</strong>.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ACHIEVEMENTS & CERTIFICATIONS ================= -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">06 // Recognition</span>
+                    <h2>Achievements &amp; verified certifications.</h2>
+                </div>
+
+                <!-- Compact achievements grid -->
+                <div class="ach-grid">
+                    <article class="ach-card card reveal">
+                        <div class="ach-top">
+                            <span class="ach-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
+                            <span class="ach-date">Mar 2026</span>
+                        </div>
+                        <h3>GATE 2026 — Data Science &amp; AI</h3>
+                        <p>Qualified nationally with <strong>AIR 14,761</strong> among <strong>69,242+
+                                candidates</strong>.</p>
+                        <span class="ach-meta">National Aptitude Exam</span>
+                    </article>
+
+                    <article class="ach-card card reveal">
+                        <div class="ach-top">
+                            <span class="ach-icon"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></span>
+                            <span class="ach-date">Oct 2024</span>
+                        </div>
+                        <h3>GirlScript Summer of Code</h3>
+                        <p>Selected open-source contributor shipping bug fixes, PRs, and documentation across active
+                            repos.</p>
+                        <span class="ach-meta">Open Source Program</span>
+                    </article>
+
+                    <a href="images/CodeClash_Certificate.pdf" target="_blank" rel="noopener noreferrer"
+                        class="ach-card card reveal interactive-card">
+                        <div class="ach-top">
+                            <span class="ach-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
+                            <span class="ach-date">Aug 2025</span>
+                        </div>
+                        <h3>CodeClash: The August Arena</h3>
+                        <p>Certificate of Excellence — ranked <strong>528th</strong> in the Foundations Round.</p>
+                        <span class="ach-meta">View PDF <i class="fa-solid fa-arrow-up-right-from-square"
+                                aria-hidden="true"></i></span>
+                    </a>
+
+                    <a href="images/AdobeHackathon.png" target="_blank" rel="noopener noreferrer"
+                        class="ach-card card reveal interactive-card">
+                        <div class="ach-top">
+                            <span class="ach-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                            <span class="ach-date">2025</span>
+                        </div>
+                        <h3>Adobe India Hackathon — Round 1</h3>
+                        <p>Participated in Adobe × Unstop’s online MCQ and timed coding round.</p>
+                        <span class="ach-meta">View Certificate <i class="fa-solid fa-arrow-up-right-from-square"
+                                aria-hidden="true"></i></span>
+                    </a>
+
+                    <a href="images/TVSCreditEPIC7.png" target="_blank" rel="noopener noreferrer"
+                        class="ach-card card reveal interactive-card">
+                        <div class="ach-top">
+                            <span class="ach-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+                            <span class="ach-date">Sep 2025</span>
+                        </div>
+                        <h3>TVS Credit EPIC 7.0</h3>
+                        <p>Strategy Challenge participant applying analytics and business structuring to real cases.</p>
+                        <span class="ach-meta">View Certificate <i class="fa-solid fa-arrow-up-right-from-square"
+                                aria-hidden="true"></i></span>
+                    </a>
+                </div>
+
+                <!-- Selected Certifications -->
+                <h3 class="sub-heading reveal">Selected Certifications</h3>
+                <div class="cert-grid">
+                    <a href="images/100xDevs_MERN_Certificate.png" target="_blank" rel="noopener noreferrer"
+                        class="cert-card card reveal interactive-card">
+                        <div class="cert-thumb">
+                            <img src="images/100xDevs_MERN_Certificate.png"
+                                alt="100xDevs 0-1 MERN Full Stack certificate" loading="lazy">
+                        </div>
+                        <div class="cert-body">
+                            <h4>0–1 MERN Full Stack Web Dev</h4>
+                            <p>100xDevs &middot; Jun 2024</p>
+                        </div>
+                    </a>
+
+                    <a href="images/ApnaCollege_Alpha_DSA.pdf" target="_blank" rel="noopener noreferrer"
+                        class="cert-card card reveal interactive-card">
+                        <div class="cert-thumb">
+                            <img src="images/ApnaCollege_Alpha_DSA.jpg" alt="Apna College Alpha DSA with C++ certificate"
+                                loading="lazy">
+                        </div>
+                        <div class="cert-body">
+                            <h4>Alpha: DSA with C++</h4>
+                            <p>Apna College &middot; 2024</p>
+                        </div>
+                    </a>
+
+                    <a href="images/Forage_Software_Engineering.pdf" target="_blank" rel="noopener noreferrer"
+                        class="cert-card card reveal interactive-card">
+                        <div class="cert-thumb">
+                            <img src="images/Forage_Software_Engineering.jpg"
+                                alt="Forage Software Engineering virtual experience certificate" loading="lazy">
+                        </div>
+                        <div class="cert-body">
+                            <h4>Software Engineering Job Sim</h4>
+                            <p>Forage &middot; Oct 2025</p>
+                        </div>
+                    </a>
+
+                    <a href="images/Forage_Data_Visualisation.pdf" target="_blank" rel="noopener noreferrer"
+                        class="cert-card card reveal interactive-card">
+                        <div class="cert-thumb">
+                            <img src="images/Forage_Data_Visualisation.jpg"
+                                alt="Forage Data Visualisation virtual experience certificate" loading="lazy">
+                        </div>
+                        <div class="cert-body">
+                            <h4>Data Visualisation &amp; Insights</h4>
+                            <p>Forage &middot; Mar 2025</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">07 // Contact</span>
+                    <h2>Let’s build something meaningful.</h2>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info card reveal">
+                        <p class="contact-lead">
+                            I’m actively looking for <strong>2027 full-time roles</strong> in Software Development
+                            (SDE), Data / Analytics Engineering, or Product Analytics. Always happy to chat about
+                            interesting products or freelance builds.
+                        </p>
+
+                        <div class="contact-rows">
+                            <div class="contact-row">
+                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                <a href="mailto:yashpadme13@gmail.com">yashpadme13@gmail.com</a>
+                                <button type="button" class="copy-btn" id="copy-email"
+                                    data-copy="yashpadme13@gmail.com" aria-label="Copy email address">
+                                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <div class="contact-row">
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                <span>Gwalior / Burhanpur, Madhya Pradesh, India</span>
+                            </div>
+                        </div>
+
+                        <div class="social-row">
+                            <a href="https://github.com/Yash-Padme" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub profile">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/yashpadme" target="_blank" rel="noopener noreferrer"
+                                aria-label="LinkedIn profile">
+                                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://leetcode.com/u/yash_padme/" target="_blank" rel="noopener noreferrer"
+                                aria-label="LeetCode profile">
+                                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://codolio.com/profile/yashpadme" target="_blank" rel="noopener noreferrer"
+                                aria-label="Codolio profile">
+                                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form action="https://formspree.io/f/xzddzevk" method="POST" class="contact-form card reveal"
+                        id="contact-form">
+                        <!-- Honeypot field for basic bot filtering -->
+                        <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off"
+                            aria-hidden="true">
+
+                        <div class="field">
+                            <label for="c-name">Your Name</label>
+                            <input type="text" id="c-name" name="name" placeholder="Rahul Sharma" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="c-email">Your Email</label>
+                            <input type="email" id="c-email" name="email" placeholder="rahul@company.com" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="c-subject">Subject</label>
+                            <input type="text" id="c-subject" name="subject" placeholder="SDE Opportunity / Collaboration"
+                                required>
+                        </div>
+
+                        <div class="field">
+                            <label for="c-message">Message</label>
+                            <textarea id="c-message" name="message" rows="4"
+                                placeholder="Hi Yash, I'd love to talk about..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Send Message</span>
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+
+                        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
                     </form>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Yash's Portfolio. All Rights Reserved.</p>
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container footer-wrap">
+            <p>&copy; 2026 Yash Padme &middot; ABV-IIITM Gwalior (IPG IT + MBA)</p>
+            <div class="footer-links">
+                <a href="#home">Top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+                <a href="images/Portfolio.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+                <a href="https://github.com/Yash-Padme" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- ================= PROJECT CASE STUDY MODAL ================= -->
+    <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title">
+        <div class="modal-inner">
+            <div class="modal-header">
+                <div>
+                    <span class="exp-tag" id="modal-category">Category</span>
+                    <h3 id="modal-title">Project Title</h3>
+                </div>
+                <button type="button" class="icon-btn" id="modal-close" aria-label="Close project details">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
 
-    <!-- Custom Interactive Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+            <div class="modal-media" id="modal-media-wrap">
+                <img id="modal-image" src="" alt="">
+            </div>
+
+            <div class="modal-sections">
+                <div>
+                    <h4>Problem</h4>
+                    <p id="modal-problem"></p>
+                </div>
+                <div>
+                    <h4>Approach &amp; Architecture</h4>
+                    <p id="modal-approach"></p>
+                </div>
+                <div>
+                    <h4>Key Highlights</h4>
+                    <ul id="modal-highlights"></ul>
+                </div>
+                <div>
+                    <h4>Tech Stack</h4>
+                    <ul class="tag-list" id="modal-tech"></ul>
+                </div>
+            </div>
+
+            <div class="modal-footer" id="modal-links"></div>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
 </body>
 
 </html>

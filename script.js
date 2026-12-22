@@ -1,463 +1,783 @@
-//
-document.addEventListener("DOMContentLoaded", function () {
-  console.log("Initializing experience toggle...");
+/* ==========================================================================
+   Yash Padme — Portfolio Scripts
+   Handles theme switcher, motion canvas, project modal, filtering, & form
+   ========================================================================== */
 
-  const experienceHeaders = document.querySelectorAll(".experience-header");
+(() => {
+  "use strict";
 
-  experienceHeaders.forEach((header) => {
-    header.addEventListener("click", function () {
-      // Toggle the 'active' class to rotate the chevron arrow
-      this.classList.toggle("active");
+  const THEME_META_COLORS = {
+    cyan: "#0b1018",
+    indigo: "#0d0f1d",
+    emerald: "#091310",
+    amber: "#14100b",
+    rose: "#150c12",
+    light: "#f8fafc",
+  };
 
-      // Select the sibling element (the <ul> containing the bullet points)
-      const details = this.nextElementSibling;
-
-      // Calculate and toggle the max-height for a smooth slide-down effect
-      if (details.style.maxHeight) {
-        // Close the accordion
-        details.style.maxHeight = null;
-        details.style.opacity = "0";
-        details.style.marginTop = "0";
-      } else {
-        // Open the accordion (scrollHeight gets the exact height of the content)
-        details.style.maxHeight = details.scrollHeight + "px";
-        details.style.opacity = "1";
-        details.style.marginTop = "15px"; // Adds a little breathing room
-      }
-    });
-  });
-});
-
-// Wait for the DOM to be fully loaded
-document.addEventListener("DOMContentLoaded", function () {
-  // Smooth scrolling for navigation links
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-
-      const targetId = this.getAttribute("href");
-      const targetElement = document.querySelector(targetId);
-
-      if (targetElement) {
-        window.scrollTo({
-          top: targetElement.offsetTop - 70, // Account for header height
-          behavior: "smooth",
-        });
-      }
-    });
-  });
-
-  // Header scroll effect
-  const header = document.querySelector("header");
-
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-      header.classList.add("scrolled");
-    } else {
-      header.classList.remove("scrolled");
-    }
-  });
-
-  // Simplified Intersection Observer for animations - only essential elements
-  const sections = document.querySelectorAll("section");
-
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-        }
-      });
+  // Detailed case-study content shown inside the <dialog> modal
+  const PROJECT_DETAILS = {
+    medimeet: {
+      category: "Full-Stack / SDE",
+      title: "Medi Meet — Telemedicine Platform",
+      image: "images/medimeet.png",
+      cover: true,
+      problem:
+        "Patients need a dependable way to discover verified doctors, book time slots without double-booking, and join private video consultations from any device.",
+      approach:
+        "Built a full-stack Next.js 15 application backed by PostgreSQL and Prisma ORM. Implemented role-based authentication via Clerk, credit-based booking transactions, and embedded WebRTC video rooms using the Vonage API.",
+      highlights: [
+        "End-to-end role workflows for patients, doctors, and admins.",
+        "Atomic credit deduction and scheduling checks to prevent slot conflicts.",
+        "Real-time browser-based video calls without extra client installs.",
+      ],
+      tech: ["Next.js 15", "React", "PostgreSQL", "Prisma ORM", "Clerk OAuth", "Vonage API", "Tailwind CSS"],
+      links: [
+        { label: "Live Demo", url: "https://medi-meet-three.vercel.app/", primary: true },
+        { label: "Source Code", url: "https://github.com/Yash-Padme/Medi_Meet" },
+      ],
     },
-    {
-      // 0.2 ki jagah 0.05 kar do, taaki section thoda sa dikhte hi load ho jaye
-      threshold: 0.05,
-    },
-  );
-
-  sections.forEach((section) => {
-    sectionObserver.observe(section);
-  });
-
-  // Animate skills on scroll - keep this for better UX
-  const skills = document.querySelectorAll(".skills-list li");
-
-  skills.forEach((skill, index) => {
-    skill.style.transitionDelay = `${0.2 * index}s`;
-  });
-
-  // Simplified project cards interaction
-  const projectCards = document.querySelectorAll(".project-card");
-
-  projectCards.forEach((card) => {
-    card.addEventListener("mouseenter", function () {
-      this.style.transform = "translateY(-10px)";
-    });
-
-    card.addEventListener("mouseleave", function () {
-      this.style.transform = "translateY(0)";
-    });
-  });
-
-  // Simple social media icons interaction
-  const socialLinks = document.querySelectorAll(
-    ".social-links a, .contact-social-links a",
-  );
-
-  socialLinks.forEach((link) => {
-    link.addEventListener("mouseover", function () {
-      this.classList.add("animated");
-    });
-
-    link.addEventListener("mouseout", function () {
-      this.classList.remove("animated");
-    });
-  });
-
-  // Create fewer particles for background
-  createSimplifiedParticles();
-
-  // =====================
-  // DYNAMIC RESUME DOWNLOAD
-  // =====================
-
-  // Helper function to generate the dynamic date string (e.g., "9thAug")
-  function getFormattedDate() {
-    const date = new Date();
-    const day = date.getDate();
-    const month = date.toLocaleString("default", { month: "short" }); // Gets "Aug", "Sep", etc.
-
-    // Determine the correct ordinal suffix (st, nd, rd, th)
-    let suffix = "th";
-    if (day % 10 === 1 && day !== 11) suffix = "st";
-    else if (day % 10 === 2 && day !== 12) suffix = "nd";
-    else if (day % 10 === 3 && day !== 13) suffix = "rd";
-
-    return `${day}${suffix}${month}`;
-  }
-
-  // Function to fetch the local PDF, rename it dynamically, and trigger download
-  function downloadDynamicResume() {
-    // Path to your resume in the repository
-    const pdfUrl = "images/Portfolio.pdf";
-    const dateString = getFormattedDate();
-
-    // Creates the format: YashPadme_resume_9thAug.pdf
-    const fileName = `YashPadme_resume_${dateString}.pdf`;
-
-    // Fetch the file as a Blob to bypass naming restrictions
-    fetch(pdfUrl)
-      .then((response) => response.blob())
-      .then((blob) => {
-        // Create a temporary object URL for the blob
-        const url = window.URL.createObjectURL(blob);
-
-        // Create a hidden link, attach the blob, and click it programmatically
-        const a = document.createElement("a");
-        a.style.display = "none";
-        a.href = url;
-        a.download = fileName;
-
-        document.body.appendChild(a);
-        a.click();
-
-        // Clean up the DOM and memory
-        window.URL.revokeObjectURL(url);
-        document.body.removeChild(a);
-      })
-      .catch((error) => {
-        console.error("Error downloading the resume:", error);
-        // Fallback: Just open the file in a new tab if the fetch fails
-        window.open(pdfUrl, "_blank");
-      });
-  }
-
-  //from logic of downloadend
-
-  // Contact form submission with Web3Forms
-  const contactForm = document.querySelector(".contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const formData = new FormData(contactForm);
-      const object = Object.fromEntries(formData);
-      const json = JSON.stringify(object);
-      const submitButton = contactForm.querySelector('button[type="submit"]');
-      const originalButtonText = submitButton.innerHTML;
-
-      submitButton.innerHTML = "Sending...";
-      submitButton.disabled = true;
-
-      // yashpadme13@gmail.com pw Yash@1234
-
-      fetch("https://formspree.io/f/xzddzevk", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
+    jadoo: {
+      category: "Full-Stack / SDE",
+      title: "Jadoo — AR/VR Real Estate Platform",
+      image: "images/jadoo.png",
+      cover: true,
+      problem:
+        "Static photo listings make it hard for buyers to judge room layout and flow before scheduling an in-person visit.",
+      approach:
+        "Developed a MERN-stack platform with Redux state management, immersive virtual tour views, voice-assisted search using the Web Speech API, and structured REST booking endpoints.",
+      highlights: [
+        "Interactive 360° property previews improving discovery speed.",
+        "Hands-free voice search integrated natively in the browser.",
+        "Clean client-server separation deployed on Render.",
+      ],
+      tech: ["React", "Redux", "Node.js", "Express.js", "MongoDB", "Web Speech API", "Tailwind CSS"],
+      links: [
+        {
+          label: "Live Demo",
+          url: "https://jadoo-ar-vr-real-estate-platform-frontend.onrender.com",
+          primary: true,
         },
-        body: json,
-      })
-        .then(async (response) => {
-          const result = await response.json();
+        {
+          label: "Source Code",
+          url: "https://github.com/Yash-Padme/Jadoo--AR-VR-Real-Estate-Platform",
+        },
+      ],
+    },
+    padmegpt: {
+      category: "AI Full-Stack App",
+      title: "PadmeGPT — Multi-Thread AI Chat",
+      image: "images/padmegpt.png",
+      cover: false,
+      problem:
+        "Quick API demos lose context on refresh and lack organized multi-conversation history.",
+      approach:
+        "Built a React + Express + MongoDB chat client connected to the Gemini API with Context API state syncing, persistent thread storage, and formatted Markdown + code responses.",
+      highlights: [
+        "Persistent conversation threads stored per session in MongoDB.",
+        "Responsive chat UI with crisp Markdown rendering.",
+        "Modular API proxy keeping model keys safely on the backend.",
+      ],
+      tech: ["React", "Node.js", "Express.js", "MongoDB", "Gemini API", "Context API", "Markdown"],
+      links: [{ label: "Source Code", url: "https://github.com/Yash-Padme/PadmeGPT", primary: true }],
+    },
+    crs: {
+      category: "Analytics & ML",
+      title: "CRS Credit Risk Scorecard",
+      image: "images/crs.png",
+      cover: false,
+      problem:
+        "Lenders need interpretable, consistent credit-risk scoring rather than opaque manual spreadsheet reviews.",
+      approach:
+        "Engineered borrower risk features in Pandas, trained and evaluated classification models in Scikit-learn, and shipped an interactive Streamlit web app for live applicant scoring.",
+      highlights: [
+        "Real-time probability and scorecard output via Streamlit UI.",
+        "Structured feature engineering and statistical validation pipeline.",
+        "Bridges quantitative risk modeling with business lending rules.",
+      ],
+      tech: ["Python", "Scikit-learn", "Pandas", "Statistical Modeling", "Feature Engineering", "Streamlit"],
+      links: [
+        {
+          label: "Open Streamlit App",
+          url: "https://crs-credit-risk-scorecard-project-yashpadme.streamlit.app/",
+          primary: true,
+        },
+        { label: "Source Code", url: "https://github.com/Yash-Padme/CRS_Credit-Risk-Scorecard-Project" },
+      ],
+    },
+    etailing: {
+      category: "Analytics & ML",
+      title: "E-Tailing Customer Segmentation",
+      image: "images/etailing.png",
+      cover: false,
+      problem:
+        "Uniform promotions waste marketing spend when customer value and buying frequency vary sharply.",
+      approach:
+        "Cleaned transactional e-commerce data, constructed behavioral metrics, and applied clustering in Scikit-learn to identify distinct customer segments with clear visuals.",
+      highlights: [
+        "Separated high-value repeat buyers from at-risk and occasional shoppers.",
+        "Translates cluster stats into concrete retention campaign actions.",
+        "Well-documented EDA charts built with Matplotlib and Seaborn.",
+      ],
+      tech: ["Python", "Pandas", "Scikit-learn", "Clustering", "Matplotlib", "Seaborn"],
+      links: [
+        {
+          label: "View Repository",
+          url: "https://github.com/Yash-Padme/E-Tailing-Customer-Segmentation",
+          primary: true,
+        },
+      ],
+    },
+    vendor: {
+      category: "BI & Financial Analytics",
+      title: "Vendor Performance & Profitability Analysis",
+      image: "images/vendor.png",
+      cover: false,
+      problem:
+        "Procurement teams often lack visibility into which vendors actually drive margin after discounts and volume skew.",
+      approach:
+        "Aggregated purchase, sales, and inventory metrics in Python/Pandas to compute vendor-level gross margins, turnover ratios, and comparative profitability benchmarks.",
+      highlights: [
+        "Surfaced margin-dilutive vs high-leverage supplier partnerships.",
+        "Built repeatable KPI calculations suitable for BI dashboards.",
+        "Delivered clear executive recommendations grounded in unit economics.",
+      ],
+      tech: ["Python", "Pandas", "Business Intelligence", "KPI Design", "Financial Analysis"],
+      links: [
+        {
+          label: "View Repository",
+          url: "https://github.com/Yash-Padme/Vendor-Performance-and-Profitability-Analysis",
+          primary: true,
+        },
+      ],
+    },
+    "itc-brm": {
+      category: "MBA Case Study",
+      title: "BRM Case Study — ITC Hotels",
+      image: "",
+      cover: false,
+      problem:
+        "Luxury hospitality competes on repeat trust and consistent service—making structured relationship management critical to profitability.",
+      approach:
+        "Evaluated ITC Hotels’ Business Relationship Management framework across guest segmentation, loyalty programs, service delivery operations, and sustainability positioning.",
+      highlights: [
+        "Mapped operational touchpoints driving guest retention and lifetime value.",
+        "Identified practical process improvements to strengthen profitability.",
+        "Reflects integrated MBA strategy work paired with analytical framing.",
+      ],
+      tech: ["BRM Strategy", "Hospitality Ops", "Strategic Management", "Customer Relations", "MBA"],
+      links: [
+        {
+          label: "Read Case Study",
+          url: "https://github.com/Yash-Padme/Case-Studies/tree/main/MBA_Case-Studies",
+          primary: true,
+        },
+      ],
+    },
+  };
 
-          if (response.ok) {
-            // Updated alert to let them know the download is starting
-            alert(
-              "✅ Message sent successfully! Your resume download will start shortly.",
-            );
-            contactForm.reset();
+  /* ---------- 1. Header Scroll State & Active Nav Highlight ---------- */
+  function initHeader() {
+    const header = document.getElementById("site-header");
+    const menuToggle = document.getElementById("menu-toggle");
+    const navMenu = document.getElementById("primary-nav");
+    const navLinks = navMenu ? Array.from(navMenu.querySelectorAll("a[href^='#']")) : [];
 
-            // 🔥 Trigger the dynamic download right here
-            downloadDynamicResume();
-          } else {
-            console.error(result);
-            alert(result.errors?.[0]?.message || "❌ Failed to send message.");
-          }
-        })
+    const onScroll = () => {
+      if (header) header.classList.toggle("scrolled", window.scrollY > 24);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
-        .catch((error) => {
-          console.error(error);
-          alert("❌ Something went wrong!");
-        })
-        .finally(() => {
-          submitButton.innerHTML = originalButtonText;
-          submitButton.disabled = false;
+    // Mobile drawer toggle
+    if (menuToggle && navMenu) {
+      const closeNav = () => {
+        navMenu.classList.remove("is-open");
+        menuToggle.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      };
+
+      menuToggle.addEventListener("click", () => {
+        const open = navMenu.classList.toggle("is-open");
+        menuToggle.classList.toggle("is-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.matchMedia("(max-width: 860px)").matches) closeNav();
         });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (
+          navMenu.classList.contains("is-open") &&
+          !navMenu.contains(event.target) &&
+          !menuToggle.contains(event.target)
+        ) {
+          closeNav();
+        }
+      });
+    }
+
+    // Highlight active section while scrolling
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window && sections.length) {
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((link) => {
+              link.classList.toggle("is-active", link.getAttribute("href") === id);
+            });
+          });
+        },
+        { rootMargin: "-40% 0px -50% 0px" }
+      );
+      sections.forEach((sec) => navObserver.observe(sec));
+    }
+  }
+
+  /* ---------- 2. Multi-Color Theme Switcher & Motion Toggle ---------- */
+  function initThemeAndMotion(onPaletteChange, onMotionChange) {
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("theme-toggle");
+    const popover = document.getElementById("theme-popover");
+    const themeOptions = Array.from(document.querySelectorAll("[data-theme-choice]"));
+    const motionBtn = document.getElementById("motion-toggle");
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    const syncSelected = (theme) => {
+      themeOptions.forEach((btn) => {
+        const active = btn.dataset.themeChoice === theme;
+        btn.classList.toggle("is-selected", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      if (metaTheme && THEME_META_COLORS[theme]) {
+        metaTheme.setAttribute("content", THEME_META_COLORS[theme]);
+      }
+    };
+
+    const setTheme = (theme) => {
+      root.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem("yp-theme", theme);
+      } catch (e) {
+        /* ignore */
+      }
+      syncSelected(theme);
+      // Let computed CSS vars settle before updating canvas RGB
+      requestAnimationFrame(() => onPaletteChange());
+    };
+
+    const initialTheme = root.getAttribute("data-theme") || "cyan";
+    syncSelected(initialTheme);
+
+    themeOptions.forEach((btn) => {
+      btn.addEventListener("click", () => setTheme(btn.dataset.themeChoice));
+    });
+
+    // Motion background toggle
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let motionOn = !prefersReduced && root.getAttribute("data-motion") !== "off";
+
+    const syncMotion = () => {
+      root.setAttribute("data-motion", motionOn ? "on" : "off");
+      if (motionBtn) motionBtn.setAttribute("aria-pressed", String(motionOn));
+      onMotionChange(motionOn);
+    };
+    syncMotion();
+
+    if (motionBtn) {
+      motionBtn.addEventListener("click", () => {
+        motionOn = !motionOn;
+        try {
+          localStorage.setItem("yp-motion", motionOn ? "on" : "off");
+        } catch (e) {
+          /* ignore */
+        }
+        syncMotion();
+      });
+    }
+
+    // Popover open/close
+    if (toggleBtn && popover) {
+      const closePopover = () => {
+        popover.hidden = true;
+        toggleBtn.setAttribute("aria-expanded", "false");
+      };
+
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = popover.hidden;
+        popover.hidden = !willOpen;
+        toggleBtn.setAttribute("aria-expanded", String(willOpen));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!popover.hidden && !popover.contains(e.target) && !toggleBtn.contains(e.target)) {
+          closePopover();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !popover.hidden) {
+          closePopover();
+          toggleBtn.focus();
+        }
+      });
+    }
+  }
+
+  /* ---------- 3. Subtle Interactive Motion Background Canvas ---------- */
+  function createMotionBackground() {
+    const canvas = document.getElementById("motion-bg");
+    if (!canvas) {
+      return { refreshPalette: () => {}, setEnabled: () => {} };
+    }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      return { refreshPalette: () => {}, setEnabled: () => {} };
+    }
+
+    let width = 0;
+    let height = 0;
+    let rafId = null;
+    let enabled = true;
+    let nodes = [];
+    let pointer = { x: -9999, y: -9999 };
+    let colorA = "34, 211, 238";
+    let colorB = "59, 130, 246";
+    let isLight = false;
+
+    const readPalette = () => {
+      const styles = getComputedStyle(document.documentElement);
+      colorA = styles.getPropertyValue("--canvas-rgb").trim() || "34, 211, 238";
+      colorB = styles.getPropertyValue("--canvas-rgb-2").trim() || "59, 130, 246";
+      isLight = document.documentElement.getAttribute("data-theme") === "light";
+    };
+
+    const seedNodes = () => {
+      const count = window.innerWidth < 768 ? 22 : 44;
+      nodes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: (Math.random() - 0.5) * 0.38,
+        r: Math.random() * 1.8 + 1,
+        alt: i % 3 === 0,
+      }));
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedNodes();
+      if (!enabled) drawFrame(false);
+    };
+
+    const drawFrame = (step = true) => {
+      ctx.clearRect(0, 0, width, height);
+      const maxDist = window.innerWidth < 768 ? 115 : 145;
+      const lineAlphaScale = isLight ? 0.14 : 0.16;
+      const dotAlpha = isLight ? 0.36 : 0.45;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const p = nodes[i];
+
+        if (step) {
+          // Gentle mouse repulsion on desktop pointer
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130 && dist > 0) {
+            const push = (130 - dist) / 130;
+            p.x += (dx / dist) * push * 0.9;
+            p.y += (dy / dist) * push * 0.9;
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -20) p.x = width + 20;
+          else if (p.x > width + 20) p.x = -20;
+          if (p.y < -20) p.y = height + 20;
+          else if (p.y > height + 20) p.y = -20;
+        }
+
+        // Connecting lines between nearby nodes
+        for (let j = i + 1; j < nodes.length; j++) {
+          const q = nodes[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < maxDist) {
+            const alpha = (1 - d / maxDist) * lineAlphaScale;
+            ctx.strokeStyle = `rgba(${p.alt ? colorB : colorA}, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = `rgba(${p.alt ? colorB : colorA}, ${dotAlpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const tick = () => {
+      if (!enabled || document.hidden) return;
+      drawFrame(true);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (enabled && !document.hidden) tick();
+      else drawFrame(false);
+    };
+
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "mouse") {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("pointerleave", () => {
+      pointer.x = -9999;
+      pointer.y = -9999;
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && enabled) {
+        start();
+      }
+    });
+
+    readPalette();
+    resize();
+
+    return {
+      refreshPalette: () => {
+        readPalette();
+        if (!enabled) drawFrame(false);
+      },
+      setEnabled: (next) => {
+        enabled = next;
+        start();
+      },
+    };
+  }
+
+  /* ---------- 4. Hero Role Typewriter ---------- */
+  function initTypewriter() {
+    const el = document.getElementById("typed-role");
+    if (!el) return;
+
+    const roles = [
+      "Software Development Engineer",
+      "Full-Stack Developer",
+      "Analytics Engineer",
+      "Product & Business Analyst",
+    ];
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = roles[0];
+      return;
+    }
+
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let deleting = true;
+
+    const loop = () => {
+      const current = roles[roleIdx];
+      el.textContent = current.slice(0, charIdx);
+
+      let delay = deleting ? 36 : 68;
+      if (!deleting && charIdx === current.length) {
+        deleting = true;
+        delay = 1900;
+      } else if (deleting && charIdx === 0) {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        delay = 320;
+      } else {
+        charIdx += deleting ? -1 : 1;
+      }
+      setTimeout(loop, delay);
+    };
+
+    setTimeout(loop, 1800);
+  }
+
+  /* ---------- 5. Experience Accordion ---------- */
+  function initExperienceAccordion() {
+    const headers = document.querySelectorAll(".exp-header");
+    headers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        const body = btn.nextElementSibling;
+        btn.setAttribute("aria-expanded", String(!expanded));
+        if (body) body.classList.toggle("is-open", !expanded);
+      });
     });
   }
 
-  // Hamburger toggle for mobile (re-added)
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navLinks = document.getElementById("primary-navigation");
-  if (menuToggle && navLinks) {
-    const closeMenu = () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.classList.remove("active");
-    };
+  /* ---------- 6. Project Filtering ---------- */
+  function initProjectFilter() {
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".project-card");
 
-    menuToggle.addEventListener("click", function () {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      menuToggle.classList.toggle("active", isOpen);
-    });
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
 
-    // Close on link click (single page anchors)
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        if (window.matchMedia("(max-width: 768px)").matches) {
-          closeMenu();
-        }
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !match);
+          if (match) card.classList.add("is-visible");
+        });
       });
     });
+  }
 
-    // Close when clicking outside
-    document.addEventListener("click", (e) => {
-      const clickedInside =
-        navLinks.contains(e.target) || menuToggle.contains(e.target);
-      if (!clickedInside && navLinks.classList.contains("open")) {
-        closeMenu();
+  /* ---------- 7. Project Case Study Modal (<dialog>) ---------- */
+  function initProjectModal() {
+    const modal = document.getElementById("project-modal");
+    const closeBtn = document.getElementById("modal-close");
+    if (!modal || typeof modal.showModal !== "function") return;
+
+    const categoryEl = document.getElementById("modal-category");
+    const titleEl = document.getElementById("modal-title");
+    const mediaWrap = document.getElementById("modal-media-wrap");
+    const imgEl = document.getElementById("modal-image");
+    const problemEl = document.getElementById("modal-problem");
+    const approachEl = document.getElementById("modal-approach");
+    const highlightsEl = document.getElementById("modal-highlights");
+    const techEl = document.getElementById("modal-tech");
+    const linksEl = document.getElementById("modal-links");
+
+    const openProject = (id) => {
+      const data = PROJECT_DETAILS[id];
+      if (!data) return;
+
+      categoryEl.textContent = data.category;
+      titleEl.textContent = data.title;
+      problemEl.textContent = data.problem;
+      approachEl.textContent = data.approach;
+
+      if (data.image) {
+        mediaWrap.hidden = false;
+        mediaWrap.classList.toggle("is-cover", Boolean(data.cover));
+        imgEl.src = data.image;
+        imgEl.alt = `${data.title} preview`;
+      } else {
+        mediaWrap.hidden = true;
+      }
+
+      highlightsEl.innerHTML = "";
+      data.highlights.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        highlightsEl.appendChild(li);
+      });
+
+      techEl.innerHTML = "";
+      data.tech.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        techEl.appendChild(li);
+      });
+
+      linksEl.innerHTML = "";
+      data.links.forEach((link) => {
+        const a = document.createElement("a");
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = link.primary ? "btn btn-primary" : "btn btn-secondary";
+        a.textContent = link.label;
+        linksEl.appendChild(a);
+      });
+
+      modal.showModal();
+    };
+
+    document.querySelectorAll(".details-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => openProject(btn.dataset.projectId));
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", () => modal.close());
+
+    // Close when clicking the backdrop outside dialog box
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+  }
+
+  /* ---------- 8. Direct Resume Download (no form gate) ---------- */
+  function initResumeDownload() {
+    const btn = document.getElementById("download-resume-btn");
+    if (!btn) return;
+
+    const getDateTag = () => {
+      const now = new Date();
+      const day = now.getDate();
+      const month = now.toLocaleString("en-US", { month: "short" });
+      return `${day}${month}${now.getFullYear()}`;
+    };
+
+    btn.addEventListener("click", async () => {
+      const pdfUrl = "images/Portfolio.pdf";
+      const fileName = `YashPadme_Resume_${getDateTag()}.pdf`;
+      const original = btn.innerHTML;
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(pdfUrl);
+        if (!res.ok) throw new Error("Resume unavailable");
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        // Fallback if opened directly from file:// where fetch may be blocked
+        window.open(pdfUrl, "_blank", "noopener,noreferrer");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = original;
       }
     });
   }
-});
 
-// Simplified function to create fewer animated particles in the background
-function createSimplifiedParticles() {
-  const hero = document.querySelector(".hero");
-
-  if (!hero) return;
-
-  const particlesContainer = document.createElement("div");
-  particlesContainer.classList.add("particles-container");
-  hero.appendChild(particlesContainer);
-
-  // Reduced number of particles
-  for (let i = 0; i < 15; i++) {
-    const particle = document.createElement("div");
-    particle.classList.add("particle");
-
-    // Random position
-    const posX = Math.random() * 100;
-    const posY = Math.random() * 100;
-
-    // Random size
-    const size = Math.random() * 3 + 1;
-
-    // Random animation duration - slower
-    const duration = Math.random() * 15 + 15;
-
-    // Lower opacity
-    const opacity = Math.random() * 0.3 + 0.1;
-
-    // Set styles
-    particle.style.left = `${posX}%`;
-    particle.style.top = `${posY}%`;
-    particle.style.width = `${size}px`;
-    particle.style.height = `${size}px`;
-    particle.style.opacity = opacity;
-    particle.style.animationDuration = `${duration}s`;
-
-    particlesContainer.appendChild(particle);
-  }
-}
-
-// Typing effect
-const typedText = document.getElementById("typed-text");
-const words = ["Product Analyst ", "Business Analyst ", "Problem Solver "];
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-function type() {
-  const currentWord = words[wordIndex];
-
-  if (isDeleting) {
-    typedText.textContent = currentWord.substring(0, charIndex--);
-  } else {
-    typedText.textContent = currentWord.substring(0, charIndex++);
-  }
-
-  if (!isDeleting && charIndex === currentWord.length) {
-    isDeleting = true;
-    setTimeout(type, 2000);
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    wordIndex = (wordIndex + 1) % words.length;
-    setTimeout(type, 500);
-  } else {
-    setTimeout(type, isDeleting ? 50 : 100);
-  }
-}
-
-setTimeout(type, 1000);
-
-// =====================
-// PROJECT FILTERING
-// =====================
-
-// Wait for DOM to be fully loaded
-document.addEventListener("DOMContentLoaded", function () {
-  console.log("Initializing project filter..."); // Debug log
-
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
-
-  console.log("Found filter buttons:", filterBtns.length); // Debug
-  console.log("Found project cards:", projectCards.length); // Debug
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      const filterValue = this.getAttribute("data-filter");
-      console.log("Filter clicked:", filterValue); // Debug
-
-      // Remove active class from all buttons
-      filterBtns.forEach((b) => {
-        b.classList.remove("active");
-      });
-
-      // Add active class to clicked button
-      this.classList.add("active");
-
-      // Filter projects with animation
-      projectCards.forEach((card) => {
-        const cardCategory = card.getAttribute("data-category");
-
-        // Add slight delay for smooth animation
+  /* ---------- 9. Copy Email & Inline Contact Form ---------- */
+  function initContact() {
+    const copyBtn = document.getElementById("copy-email");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const text = copyBtn.dataset.copy;
+        const label = copyBtn.querySelector("span");
+        try {
+          await navigator.clipboard.writeText(text);
+          if (label) label.textContent = "Copied!";
+        } catch (err) {
+          if (label) label.textContent = "Copy manually";
+        }
         setTimeout(() => {
-          if (filterValue === "all") {
-            // Show all cards
-            card.style.display = "block";
-            card.classList.remove("hidden");
-            setTimeout(() => {
-              card.style.opacity = "1";
-              card.style.visibility = "visible";
-            }, 10);
-          } else if (cardCategory === filterValue) {
-            // Show matching category
-            card.style.display = "block";
-            card.classList.remove("hidden");
-            setTimeout(() => {
-              card.style.opacity = "1";
-              card.style.visibility = "visible";
-            }, 10);
-          } else {
-            // Hide non-matching
-            card.style.opacity = "0";
-            card.style.visibility = "hidden";
-            setTimeout(() => {
-              card.classList.add("hidden");
-            }, 400);
-          }
-        }, 0);
+          if (label) label.textContent = "Copy";
+        }, 1800);
       });
-    });
-  });
-});
+    }
 
-// =====================
-// CUSTOM CURSOR TRACKER
-// =====================
+    const form = document.getElementById("contact-form");
+    const statusEl = document.getElementById("form-status");
+    if (!form || !statusEl) return;
 
-document.addEventListener("DOMContentLoaded", function () {
-  const cursorDot = document.querySelector(".cursor-dot");
-  const cursorOutline = document.querySelector(".cursor-outline");
-
-  // Only run on devices with a real mouse (ignore touchscreens/mobile)
-  if (
-    cursorDot &&
-    cursorOutline &&
-    window.matchMedia("(pointer: fine)").matches
-  ) {
-    let mouseX = 0,
-      mouseY = 0;
-    let outlineX = 0,
-      outlineY = 0;
-
-    // Track actual mouse position
-    window.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-
-      // The inner dot follows instantly
-      cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
-    });
-
-    // Smooth trailing animation loop for the outline
-    const animateCursor = () => {
-      // Easing factor: lower number = slower/smoother trailing delay
-      let easing = 0.15;
-
-      outlineX += (mouseX - outlineX) * easing;
-      outlineY += (mouseY - outlineY) * easing;
-
-      cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px) translate(-50%, -50%)`;
-
-      requestAnimationFrame(animateCursor);
+    const showStatus = (msg, ok) => {
+      statusEl.hidden = false;
+      statusEl.textContent = msg;
+      statusEl.className = `form-status ${ok ? "is-success" : "is-error"}`;
     };
 
-    animateCursor();
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const original = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = "<span>Sending...</span>";
+      statusEl.hidden = true;
 
-    // Add magnetic hover expansion to all interactive elements
-    const interactives = document.querySelectorAll(
-      "a, button, .btn, input, textarea, .project-card, .experience-header",
+      try {
+        const payload = Object.fromEntries(new FormData(form));
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = data.errors?.[0]?.message || "Could not send message. Please email me directly.";
+          showStatus(msg, false);
+          return;
+        }
+
+        form.reset();
+        showStatus("Message sent! Thanks for reaching out — I’ll reply soon.", true);
+      } catch (err) {
+        showStatus("Network error. Please email yashpadme13@gmail.com directly.", false);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = original;
+      }
+    });
+  }
+
+  /* ---------- 10. Scroll Reveal ---------- */
+  function initReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
     );
 
-    interactives.forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        cursorOutline.classList.add("hover-effect");
-      });
-
-      el.addEventListener("mouseleave", () => {
-        cursorOutline.classList.remove("hover-effect");
-      });
-    });
-  } else if (cursorDot && cursorOutline) {
-    // Hide completely on mobile/touch screens
-    cursorDot.style.display = "none";
-    cursorOutline.style.display = "none";
+    items.forEach((el) => observer.observe(el));
   }
-});
+
+  /* ---------- Boot ---------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    const motionBg = createMotionBackground();
+    initHeader();
+    initThemeAndMotion(motionBg.refreshPalette, motionBg.setEnabled);
+    initTypewriter();
+    initExperienceAccordion();
+    initProjectFilter();
+    initProjectModal();
+    initResumeDownload();
+    initContact();
+    initReveal();
+  });
+})();
